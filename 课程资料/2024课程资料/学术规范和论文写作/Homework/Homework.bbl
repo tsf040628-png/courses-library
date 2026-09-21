@@ -1,0 +1,198 @@
+\begin{thebibliography}{10}
+
+\bibitem{ref1}
+D.~Hdidouan and I.~Staffell.
+\newblock The impact of climate change on the levelised cost of wind energy.
+\newblock {\em Renewable Energy}, 101:575--592, 2017.
+
+\bibitem{ref2}
+L.C. Cradden, G.P. Harrison, and J.P. Chick.
+\newblock Will climate change impact on wind power development in the uk?
+\newblock {\em Climatic Change}, 115:837--852, 2012.
+
+\bibitem{ref3}
+S.~Niu, Z.~Zhang, X.~Ke, G.~Zhang, C.~Huo, and B.~Qin.
+\newblock Impact of renewable energy penetration rate on power system transient voltage stability.
+\newblock {\em Energy Reports}, 8(Supplement 1):487--492, 2022.
+
+\bibitem{ref4}
+R.~Tawn and J.~Browell.
+\newblock A review of very short-term wind and solar power forecasting.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 153:111758, 2022.
+
+\bibitem{ref5}
+R.~Meka, A.~Alaeddini, and K.~Bhaganagar.
+\newblock A robust deep learning framework for short-term wind power forecast of a full-scale wind farm using atmospheric variables.
+\newblock {\em Energy}, 221:119759, 2021.
+
+\bibitem{ref6}
+J.~Zhang, M.~Cui, B.M. Hodge, A.~Florita, and A.~Freedman.
+\newblock Ramp forecasting performance from improved short-term wind power forecasting over multiple spatial and temporal scales.
+\newblock {\em Energy}, 122:528--541, 2017.
+
+\bibitem{ref7}
+C.~Monteiro, R.~Bessa, V.~Miranda, A.~Botterud, J.~Wang, and G.~Conzelmann.
+\newblock Wind power forecasting: state-of-the-art 2009.
+\newblock {\em Argonne National Laboratory (ANL)}, 2009.
+
+\bibitem{ref8}
+D.J. Burke and M.J. O’Malley.
+\newblock Factors influencing wind energy curtailment.
+\newblock {\em IEEE Transactions on Sustainable Energy}, 2(2):185--193, 2011.
+
+\bibitem{ref9}
+M.H. El-Ahmar, A.-H.M. El-Sayed, and A.M. Hemeida.
+\newblock Evaluation of factors affecting wind turbine output power.
+\newblock {\em 2017 Nineteenth International Middle East Power Systems Conference (MEPCON)}, pages 1471--1476, 2017.
+
+\bibitem{ref10}
+Z.~Zhao, H.~Yan, J.~Zuo, Y.~Tian, and G.~Zillante.
+\newblock A critical review of factors affecting the wind power generation industry in china.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 19:499--508, 2013.
+
+\bibitem{ref11}
+M.~Papiez, S.~Smiech, and K.~Frodyma.
+\newblock Factors affecting the efficiency of wind power in the european union countries.
+\newblock {\em Energy Policy}, 132:965--977, 2019.
+
+\bibitem{ref12}
+Y.~Zhang, Y.~Li, and G.~Zhang.
+\newblock Short-term wind power forecasting approach based on seq2seq model using nwp data.
+\newblock {\em Energy}, 213:118371, 2020.
+
+\bibitem{ref13}
+K.~Wang, X.~Qi, H.~Liu, and J.~Song.
+\newblock Deep belief network based k-means cluster approach for short-term wind power forecasting.
+\newblock {\em Energy}, 165:840--852, 2018.
+
+\bibitem{ref14}
+A.T. Eseye, J.~Zhang, D.~Zheng, H.~Ma, and G.~Jingfu.
+\newblock Short-term wind power forecasting using a double-stage hierarchical hybrid ga-ann approach.
+\newblock {\em 2017 IEEE 2nd International Conference on Big Data Analysis (ICBDA)}, pages 552--556, 2017.
+
+\bibitem{ref15}
+W.~Dong, H.~Sun, J.~Tan, Z.~Li, J.~Zhang, and Y.Y. Zhao.
+\newblock Short-term regional wind power forecasting for small datasets with input data correction, hybrid neural network, and error analysis.
+\newblock {\em Energy Reports}, 7:7675--7692, 2021.
+
+\bibitem{ref16}
+B.~He, L.~Ye, M.~Pei, P.~Lu, B.~Dai, Z.~Li, and K.~Wang.
+\newblock A combined model for short-term wind power forecasting based on the analysis of numerical weather prediction data.
+\newblock {\em Energy Reports}, 8:929--939, 2022.
+
+\bibitem{ref17}
+A.~Costa, A.~Crespo, J.~Navarro, G.~Lizcano, H.~Madsen, and E.~Feitosa.
+\newblock A review on the young history of the wind power short-term prediction.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 12(6):1725--1744, 2008.
+
+\bibitem{ref18}
+Y.~Chen, X.~Hu, and L.~Zhang.
+\newblock A review of ultra-short-term forecasting of wind power based on data decomposition-forecasting technology combination model.
+\newblock {\em Energy Reports}, 8:14200--14219, 2022.
+
+\bibitem{ref19}
+Q.~Chen and K.A. Folly.
+\newblock Wind power forecasting.
+\newblock {\em IFAC-PapersOnLine}, 51(28):414--419, 2018.
+
+\bibitem{ref20}
+A.~Tascikaraoglu and M.~Uzunoglu.
+\newblock A review of combined approaches for prediction of short-term wind speed and power.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 34:243--254, 2014.
+
+\bibitem{ref21}
+L.~Landberg.
+\newblock Short-term prediction of the power production from wind farms.
+\newblock {\em Journal of Wind Engineering and Industrial Aerodynamics}, 80:207--220, 1999.
+
+\bibitem{ref22}
+S.~Hanifi, X.~Liu, Z.~Lin, and S.~Lotfian.
+\newblock A critical review of wind power forecasting methods—past, present and future.
+\newblock {\em Energies}, 13(15):3764, 2020.
+
+\bibitem{ref23}
+B.~Yang, L.~Zhong, J.~Wang, H.~Shu, X.~Zhang, T.~Yu, and L.~Sun.
+\newblock State-of-the-art one-stop handbook on wind forecasting technologies: an overview of classifications, methodologies, and analysis.
+\newblock {\em Journal of Cleaner Production}, 283:124628, 2021.
+
+\bibitem{ref24}
+J.M. Gonzalez-Sopena, V.~Pakrashi, and B.~Ghosh.
+\newblock An overview of performance evaluation metrics for short-term statistical wind power forecasting.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 138:110515, 2021.
+
+\bibitem{ref25}
+S.~Makridakis, E.~Spiliotis, and V.~Assimakopoulos.
+\newblock Statistical and machine learning forecasting methods: concerns and ways forward.
+\newblock {\em PLoS One}, 13(3):e0194889, 2018.
+
+\bibitem{ref26}
+M.J. Duran, D.~Cros, and J.~Riquelme.
+\newblock Short-term wind power forecast based on arx models.
+\newblock {\em Journal of Energy Engineering}, 133(3):172--180, 2007.
+
+\bibitem{ref27}
+Y.~Cao, Y.~Liu, D.~Zhang, W.~Wang, and Z.~Chen.
+\newblock Wind power ultra-short-term forecasting method combined with pattern-matching and arma-model.
+\newblock {\em 2013 IEEE Grenoble Conference}, pages 1--4, 2013.
+
+\bibitem{ref28}
+M.~Milligan, M.~Schwartz, and Y.H. Wan.
+\newblock Statistical wind power forecasting models: Results for us wind farms.
+\newblock {\em National Renewable Energy Laboratory (NREL), Golden, CO (United States)}, (NREL/CP-500-33956), 2003.
+
+\bibitem{ref29}
+N.~Korprasertsak and T.~Leephakpreeda.
+\newblock Robust short-term prediction of wind power generation under uncertainty via statistical interpretation of multiple forecasting models.
+\newblock {\em Energy}, 180:387--397, 2019.
+
+\bibitem{ref30}
+B.M. Hodge, A.~Zeiler, D.~Brooks, G.~Blau, J.~Pekny, and G.~Reklatis.
+\newblock Improved wind power forecasting with arima models.
+\newblock {\em Computer Aided Chemical Engineering}, 29:1789--1793, 2011.
+
+\bibitem{ref31}
+M.~Lei, L.~Shiyan, J.~Chuanwen, L.~Hongling, and Z.~Yan.
+\newblock A review on the forecasting of wind speed and generated power.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 13(4):915--920, 2009.
+
+\bibitem{ref32}
+W.~Zhang, Z.~Lin, and X.~Liu.
+\newblock Short-term offshore wind power forecasting-a hybrid model based on discrete wavelet transform (dwt), seasonal autoregressive integrated moving average (sarima), and deep-learning-based long short-term memory (lstm).
+\newblock {\em Renewable Energy}, 185:611--628, 2022.
+
+\bibitem{ref33}
+M.~Carolin~Mabel and E.~Fernandez.
+\newblock Analysis of wind power generation and prediction using ann: A case study.
+\newblock {\em Renewable Energy}, 33(5):986--992, 2008.
+
+\bibitem{ref34}
+C.~Cortes and V.~Vapnik.
+\newblock Support vector machine.
+\newblock {\em Machine Learning}, 20(3):273--297, 1995.
+
+\bibitem{ref35}
+M.~Ding, H.~Zhou, H.~Xie, M.~Wu, K.Z. Liu, Y.~Nakanishi, and R.~Yokoyama.
+\newblock A time series model based on hybrid-kernel least-squares support vector machine for short-term wind power forecasting.
+\newblock {\em ISA Transactions}, 108:58--68, 2021.
+
+\bibitem{ref36}
+A.~Lahouar and J.~Ben Hadj~Slama.
+\newblock Hour-ahead wind power forecast based on random forests.
+\newblock {\em Renewable Energy}, 109:529--541, 2017.
+
+\bibitem{ref37}
+H.~Demolli, A.S. Dokuz, A.~Ecemis, and M.~Gokcek.
+\newblock Wind power forecasting based on daily wind speed data using machine learning algorithms.
+\newblock {\em Energy Conversion and Management}, 198:111823, 2019.
+
+\bibitem{ref38}
+H.~Wang, Z.~Lei, X.~Zhang, B.~Zhou, and J.~Peng.
+\newblock A review of deep learning for renewable energy forecasting.
+\newblock {\em Energy Conversion and Management}, 198:111799, 2019.
+
+\bibitem{ref39}
+X.~Zheng, X.~Qi, H.~Liu, X.~Liu, and Y.~Li.
+\newblock Deep neural network for short-term offshore wind power forecasting.
+\newblock {\em 2018 OCEANS - MTS/IEEE Kobe Techno-Oceans (OTO)}, pages 1--5, 2018.
+
+\end{thebibliography}

@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.0cm,bottom=2.5cm}
+
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+\usepackage[longend,ruled,linesnumbered]{algorithm2e}\usepackage[english]{babel}
+\usepackage{fancyhdr}
+\usepackage{ctex}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{changepage}
+\newcommand\subtitle[1]{{\normalsize #1}}
+\usepackage{datetime} % 用于格式化日期
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\bibliographystyle{plain}
+
+\newenvironment{cabstract}{%
+	\par\noindent\textbf{摘\hspace{1em}要：} % 标题为“摘要”
+	\begin{itshape} % 使用斜体（可根据需要调整格式）
+	}{%
+	\end{itshape}
+	\par\vspace{1em}
+}
+
+\newcommand{\ckeywords}[1]{
+	\par\noindent\textbf{关键词：} #1
+}
+
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% 封面部分
+\begin{titlepage}
+	\centering
+	
+	\includegraphics[width=0.3\textwidth]{xiaohui.png} \par
+	\vspace{0.5cm}
+	\includegraphics[width=0.3\textwidth]{xiaozi.png} 
+	\vspace{0.5cm}
+	
+	{\Huge\bfseries 学术规范与论文写作课程报告 \par}
+	\vspace{1cm}
+
+	{\LARGE\bfseries 选题（六） \par}	% 请输入你的选题编号一~七
+	\vspace{1cm}
+
+    {\LARGE\bfseries 科技发展离不开伦理的约束 \par}	% 请输入你的题目xxxxxxxxxxxxxxx
+	\vspace{5cm}
+	
+	\Large
+	\begin{center}
+		\begin{tabular}{rl}
+			姓名: & 贺晓宇 \\
+			学号: & M202473871 \\
+			班级: & 硕2408班 \\
+		\end{tabular}
+	\end{center}
+	\vspace{2cm}
+	\today
+	\vfill
+	
+\end{titlepage}
+
+
+
+\title{ \heiti{科技发展离不开伦理的约束}}   % 请输入你的题目xxxxxxxxxxxxxxx
+\vspace{30pt}
+\date{}
+
+\author{
+姓名：\underline{贺晓宇}~~~~~~
+班级: \underline{硕2408班}~~~~~~
+学号：\underline{M202473871}
+}
+
+\maketitle
+
+
+% 中文摘要
+\begin{adjustwidth}{1cm}{1cm}
+\begin{cabstract}
+随着知识的普及与信息的传播，学术研究是社会发展的中心力量。为了保证科研活动的公正性与严谨性，研究的进行过程需要遵守研究伦理。在我所参与的智能电网的领域中，需要科研参与者科学规范设计研究内容，了解真实的研究目的。并且，对于仿真实验的运行数据，需要采用科学客观的统计方法去分析，不得伪造与删改数据，不得隐瞒实验结果的真实特征。
+	
+\vspace{8pt}
+\ckeywords{研究伦理; 科学研究; 公正性; 严谨性.}
+\end{cabstract}
+\end{adjustwidth}
+
+
+% 英文摘要
+\begin{abstract}
+With the popularization of knowledge and the dissemination of information, academic research is the central force of social development. In order to ensure the fairness and rigor of scientific research activities, the research process needs to comply with research ethics. In the field of smart grids that I am involved in, it is necessary for research participants to design research content in a scientific and standardized manner, and understand the real research objectives. Moreover, for the operation data of simulation experiments, scientific and objective statistical methods need to be used for analysis, and data cannot be forged or edited, nor can the true characteristics of experimental results be concealed.
+
+
+\vspace{8pt}
+\noindent \textbf{Keywords:} research ethics, fairness, rigor, academic research.
+\end{abstract}
+
+\begin{adjustwidth}{1cm}{1cm}
+\section{引言}
+随着信息化时代的发展，学术研究已经成为推动社会发展和科学进步的重要力量。2021年Drason John提到 “从计算机、疫苗到清洁能源，科学的进步给日常生活带来了巨大的改善。但科学本身是一项不断发展的工作，在更加公平、合乎伦理和不同社区的需求中仍有巨大的潜力”。科学研究需要一种兼顾公平与正义的伦理来约束。研究不仅要追求创新与效益，还需要追求严谨性和可靠性。\par
+科学只有一个原则，即证明真理。而真理的佐证是离不开真相透明的价值理念。社会和道德赋权科学去证明真理，这就是科学职业的道德指南，即核心价值观。良性的质疑是必要的。在被自己和他人充分审查之前，任何科研结果都不可被完全相信。为了避免过度的质疑，这就需要科研工作者对自己的科研行为的完全诚实。在诚实与严谨的考虑下，一套标准的诚信品德的约束成为科研活动遵循的宗旨。\par
+正是如此，伦理学是一门哲学分支，它研究人类行为的道德标准和价值判断。伦理学关注的是人类应该如何行动，以及行动的后果和动机。伦理学试图回答这样一些问题：什么是善与恶，什么是对与错，什么是义与非，什么是美与丑。伦理学的主要任务是制定道德规范和原则，以指导人类的行为和选择。道德规范和原则是一些普遍的、必要的、合理的、具有约束力的命令或建议，它们反映了人类对于善良、正义、尊严等价值的认同和追求。伦理学主要分析和评价不同的道德观点和理论，以寻找最合理、最有说服力、最能解决实际问题的道德观点和理论。道德观点和理论是一些对于道德现象和问题的解释和回答，它们包含了一些基本的概念、原则、判断和论证。\par
+在科学研究中，研究人员必须要面对一些基本的伦理道德要求，比如涉及到人或动物的实验方案设计的合理性；要避免科研行为不当；遵守环境和安全的规则条例; 遵守涉及到原著权和知识产权的规范；或者要保持志愿者签署的保密协议。这便是研究伦理的根本目的。
+
+\section{何为研究伦理}
+研究伦理是指在科学研究过程中应遵循的一系列道德原则和规范，旨在确保研究的正当性、可靠性和伦理性，同时保护研究参与者和环境的权益。这些原则和规范涵盖了从研究的设计、实施到结果的发布整个过程，以确保科学研究在道德和伦理的框架内进行。在这当中，伦理规范不止于常识又不同于法律，比如在不同的行业：医学、法律、工程和商业领域里，伦理标准规范了行业行为及相关活动，以配合他们特定的目标并且建立公众信任。伦理规范也服务于科学研究，并适用于进行科学研究或者其他学术性、创造性活动的人员。甚至还有公开的在研究伦理中常用的专业术语。\par
+首先，研究伦理意味着要保护科研参与者的权益。在医学研究中，必须确保参与研究者的知情同意。2023年曾发生的中山大学同一课题组多名博士生患癌的事件，他们在不知真实情况下参与了危险化学药剂的实验，因从，研究者必须要向参与者详细说明研究的目的、过程、可能的风险和受益，并且只有在参与者自愿同意的情况下才能进行研究。除此之外，研究伦理要求保护参与者的隐私，对他们提供的个人信息严格保密，不能随意泄露。例如，在心理学研究中，参与者可能会透露一些非常私人的心理状态，研究者有责任确保这些信息不被公开。\par
+其次，要确保研究的公正性。研究过程中要避免偏见。研究者不能因为个人的喜好、利益关系或者先入为主的观念而歪曲研究结果。例如，在药物临床试验中，如果研究者与某个制药公司有利益关联，就可能会倾向于得出有利于该公司产品的结果，这是违背研究伦理的。 对于研究资源的分配也要遵循公平原则，不能因为某些特殊原因而独占研究资源，影响其他研究者或研究项目的正常开展。\par
+最后，研究需保证数据处理的诚实性。研究者必须如实收集和记录数据，不能伪造或篡改数据。在科学研究中，数据是得出结论的基础，如果数据不真实，那么整个研究就失去了意义。在数据的分析和解释方面，也要遵循科学的方法，不能过度解读或歪曲数据的含义。数据篡改或者学术造假有着潜在影响，对后续科研的影响也确实堪忧。而涉及生命的研究伦理，一旦有偏差，导致的后果很可能就是直接而惨重的。当然，除了一向备受关注的生物医学领域，在人文、社会学科中，不同种类的科研伦理问题也出现过。涉及到特殊群体的实验，比如儿童，发育性或者认知功能残疾者、曾遭受收容机构不良影响的人以及无家可归的人，也引发了不同的科研伦理问题思考。\par
+研究伦理不仅是科学研究的道德基础，还是推动科学进步的重要保障。通过严格的伦理规范和审查机制，可以确保科学研究在追求知识和技术创新的同时，始终不忘服务于人类社会的初心，从而赢得公众的信任和支持。
+
+\section{在科研中遵守研究伦理}
+科学研究必须要遵守研究伦理。在我所研究的智能电网领域中，伦理与道德规范格外重要。因为，电力系统的工程项目关系到社会的安全用电，例如一处绝缘子的缺陷。可能会导致电网的崩溃和故障。\par
+首先，在进行电力系统研究之前，必须向研究对象详细说明研究的目的、方法、可能的风险和受益等情况。例如，在电力巡检研究中，如果要对配网进行一种新的检测方法，要让电网管理方清楚知道项目的内容、可能带来的效益以及对电力正常运行影响，只有在研究者与电网侧双方同意的情况下才能开展研究。对研究对象的信息严格保密。比如在一些军事研究中，涉及到对技术方案、项目信息的阐述，不能将对象的姓名、身份信息等与研究数据关联，避免信息泄露给无关人员。\par
+其次，科学研究必须要确保科学性与诚实性。要使用科学合理的方法采集数据，避免数据造假。在算法实验中，按照既定的实验流程准确记录数据，不能为了得到理想的结果而篡改实验数据。对运行的结果需科学分析，不得歪曲实验结论。采用适当的统计方法进行数据处理，如实报告研究结果。如果在分析数据时发现异常情况，不能故意隐瞒或歪曲，要在研究报告中如实说明情况并尝试解释。例如在一项电网实地运行研究中，实地采集样本的数据记录必须如实反映实际情况，不能为了得到预期结果而修改数据。\par
+最后，科学研究要划分好参与者的利益与责任。研究人员如果存在可能影响研究公正性的利益关系，如与研究资助方有经济利益关联或者个人偏见等，必须向相关方披露。例如，接受了项目企业的资助来研究，就需要在研究报告中说明这种资助关系，以便他人评估研究结果的可信度。除此之外，论文的署名是对参与者智力贡献的一种重要利益体现。按照贡献大小确定署名顺序，主要贡献者排在前面。例如在一篇多作者的科研论文中，提出核心理论、设计关键实验的研究者应排在前列。
+\section{结论}
+研究伦理是一切科学研究活动的道德约束。在以后的科研活动中，尤其是我研究的智能电网方向里，需严格遵守研究伦理，研究目的和方法以及进展过程都需要完善考虑，做到公正透明。对于实验的进行和数据分析，需要始终采用科学合理的方法，不擅自修改或隐瞒数据真相。并且，在论文的署名权上严格按参与工作来划分，保证公正的科学价值观。
+
+% 如无参考文献 请注释
+
+
+\end{adjustwidth}
+\end{document}

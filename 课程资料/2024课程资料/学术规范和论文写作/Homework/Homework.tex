@@ -1,0 +1,229 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.0cm,bottom=2.5cm}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+\usepackage[longend,ruled,linesnumbered]{algorithm2e}
+\usepackage{fancyhdr}
+\usepackage{ctex}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{changepage}
+\newcommand\subtitle[1]{{\large #1}}
+\usepackage{datetime} % 用于格式化日期
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\bibliographystyle{unsrt}
+
+\newenvironment{cabstract}{%
+	\par\noindent\normalsize\textbf{摘\hspace{1em}要:} % 标题为“摘要”
+	\begin{itshape} % 使用斜体（可根据需要调整格式）
+	}{%
+	\end{itshape}
+	\par\vspace{1em}
+}
+
+\newenvironment{customabstract}{
+    \begin{adjustwidth}{1cm}{1cm} % 调整左右边距，与中文摘要一致
+    \par\noindent\textbf{Abstract:} % 显示 "Abstract" 标题，后面跟一个冒号
+    \noindent % 取消首行缩进
+}{
+    \end{adjustwidth}
+
+}
+
+\newcommand{\ckeywords}[1]{
+	\par\noindent\textbf{关键词：} #1
+}
+
+
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% 封面部分
+\begin{titlepage}
+	\centering
+	
+	\includegraphics[width=0.3\textwidth]{xiaohui.png} \par
+	\vspace{0.5cm}
+	\includegraphics[width=0.3\textwidth]{xiaozi.png} 
+	\vspace{0.5cm}
+	
+	{\Huge\bfseries 学术规范与论文写作课程报告 \par}
+	\vspace{1cm}
+
+	{\LARGE\bfseries 选题（四） \par}	% 请输入你的选题编号一~七
+	\vspace{1cm}
+
+    {\LARGE\bfseries 短期风力发电预测技术的最新进展 \par}	% 请输入你的题目xxxxxxxxxxxxxxx
+	\vspace{5cm}
+	
+	\Large
+	\begin{center}
+		\begin{tabular}{rl}
+			姓名: & 王浩 \\
+			学号: & M202473896 \\
+			班级: & 硕2409班 \\
+		\end{tabular}
+	\end{center}
+	\vspace{2cm}
+	\today
+	\vfill
+\end{titlepage}
+
+
+
+\title{ \heiti{短期风力发电预测技术的最新进展}}   % 请输入你的题目xxxxxxxxxxxxxxx
+\vspace{30pt}
+\date{}
+
+\author{
+姓名：\underline{王浩}~~~~~~
+班级: \underline{硕2409班}~~~~~~
+学号：\underline{M202473896}
+}
+
+\maketitle
+
+
+% 中文摘要
+\begin{adjustwidth}{1cm}{1cm}
+\setlength{\parskip}{0pt}
+\begin{cabstract}
+\hspace{-6mm}
+	本文综述了短期风力发电预测技术的最新研究进展，特别强调了在日前电力市场中的关键作用。
+	文章首先概述了风力发电预测的技术背景和挑战，随后详细探讨了物理、统计和混合预测方法的发展。
+	重点分析了数值天气预报（NWP）的集成应用、机器学习（ML）和深度学习（DL）技术在风力发电预测中的创新应用。
+	最后，文章讨论了现有研究的不足，并对未来研究方向提出了建议，旨在为风力发电预测技术的进一步发展提供参考。
+	
+\vspace{8pt}
+\ckeywords{风力发电预测；短期预测技术；预测准确性；电力市场；可再生能源集成}
+\end{cabstract}
+\end{adjustwidth}
+
+
+% 英文摘要
+\begin{customabstract}
+\hspace{-6mm}	
+	This review paper presents the recent advancements in short-term wind power forecasting technologies,
+	emphasizing their critical role in the day-ahead electricity market. The paper begins by outlining the technical context and challenges of wind power forecasting, 
+	followed by an in-depth exploration of the evolution of physical, statistical, and hybrid forecasting methods. Special attention is given to the integrated application of Numerical Weather Prediction (NWP), 
+	the innovative use of Machine Learning (ML), and Deep Learning (DL) techniques in wind power forecasting. The paper concludes with a discussion on the gaps in current research and suggestions for future research directions, 
+	aiming to provide insights for the further development of wind power forecasting technologies.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:}Wind Power Forecasting, Short-term forecasting, Forecast Accuracy, Electricity Market, Renewable Energy Integration
+\end{customabstract}
+
+\begin{adjustwidth}{1cm}{1cm}
+\section{引言}
+在21世纪的第二个十年，随着全球能源结构的转型，风力发电作为可再生能源的关键形式，
+其在全球能源消费中的比重不断上升。这一趋势不仅响应了减少温室气体排放的全球性呼吁，也满足了对可持续能源供应的需求。
+然而，风力发电的间歇性和不确定性对电力系统的调度和运行提出了新的挑战\cite{ref1}。
+准确预测风力发电量对于优化电网运营、降低经济成本和提高能源系统的整体效率至关重要。
+本文旨在综合评述短期风力发电预测的最新技术进展，分析其在日前电力市场中的重要性，并探讨提高预测精度的潜在途径。
+
+\section{风力发电预测的重要性}
+风力发电预测对于电力系统的稳定运行、电力市场的运作以及能源存储策略的优化都具有重要意义。
+准确的风力发电预测有助于电网运营商进行有效的能源管理，降低因风力波动带来的风险，并促进可再生能源的有效交易。
+特别是短期风力发电预测，对于日前电力市场来说尤为重要，因为它直接影响到电力的交易和调度\cite{ref2}。
+
+\section{风力发电预测方法}
+风力发电预测方法可以根据预测的时间框架、模型结构、预测的物理量以及使用的输入输出数据进行分类。
+常见的分类方式是基于时间框架，包括超短期、短期、中期和长期预测\cite{ref3}。
+本文特别关注短期预测，即提前4小时至72小时的预测。
+
+\subsection{物理预测方法}
+物理预测方法中，数值天气预报（NWP）是最广泛使用的方法之一。
+NWP利用实时大气数据，如风向、风速、气压和湿度等，进行风力预测\cite{ref4}。
+NWP在长期风力预测中表现出色，但对于短期风力预测，由于计算量大，导致预测误差率较高\cite{ref5}。
+另一种物理方法是空间相关性方法，该方法利用不同地点风速之间的空间相关性进行预测\cite{ref6}。
+
+\subsection{统计预测方法}
+统计预测方法包括时间序列分析、机器学习和深度学习。
+这些方法在处理高维和非线性数据方面表现出色\cite{ref7}。时间序列分析方法如自回归（AR）模型、移动平均（MA）模型和自回归积分滑动平均（ARIMA）模型等，
+它们基于历史数据预测未来的风速和功率输出\cite{ref8}。机器学习方法如支持向量机（SVM）、随机森林等，能够处理复杂的非线性关系\cite{ref9}。
+深度学习方法则通过多层网络结构捕捉数据中的复杂模式\cite{ref10}。
+
+\subsection{混合预测方法}
+混合预测方法通过结合物理模型的精确性和统计模型的泛化能力，
+提高了风力发电预测的准确性\cite{ref11}。以下是一些具体的混合模型实例：
+Seq2Seq模型结合NWP数据：Zhang等人提出了一种基于序列到序列（Seq2Seq）的神经网络模型，该模型利用数值天气预报（NWP）数据进行短期风力发电预测\cite{ref12}。
+深度信念网络（DBN）模型：Wang等人开发了一种基于深度信念网络（DBN）的模型，该模型使用NWP数据进行风力发电预测\cite{ref13}。
+遗传算法训练的混合人工神经网络（GA-ANN）：Eseye等人引入了一种两阶段层次遗传算法训练的混合人工神经网络（GA-ANN）用于短期风力发电预测\cite{ref14}。
+
+\section{短期风力发电预测技术的最新进展}
+\subsection{数值天气预报（NWP）的进展}
+NWP在风力发电预测中发挥着基础性作用。通过结合NWP数据和其他技术，
+如神经网络、机器学习和统计分析，可以提高风力发电预测的精度\cite{ref15}。研究表明，将NWP与其他技术结合使用，
+可以显著提高预测的准确性\cite{ref16}。
+
+\subsection{机器学习在风力发电预测中的应用}
+机器学习方法，尤其是人工神经网络（ANN），在捕捉风速和风向的变量和随机特性方面表现出色\cite{ref17}。
+ANN能够处理大量数据集，揭示数据中的复杂关系，而不受预定义方程的限制\cite{ref18}。
+此外，支持向量机（SVM）和随机森林等机器学习方法也在风力发电预测中得到了广泛应用\cite{ref19}。
+
+
+\subsection{深度学习技术的发展}
+深度学习技术在风力发电预测中的应用日益广泛，以下是一些具体的深度学习模型实例：
+长短期记忆网络（LSTM）：LSTM网络因其在处理时间序列数据中的卓越能力而被广泛应用于风力发电预测\cite{ref20}。
+Zhang等人（2019）使用基于LSTM的深度学习网络对风力涡轮机的功率进行预测，并使用高斯混合模型（GMM）分析误差分布\cite{ref21}。
+卷积神经网络（CNN）与LSTM的结合：Peng等人（2022）开发了一个基于CNN和LSTM的组合模型，用于风力发电预测\cite{ref22}。
+该模型通过CNN提取关键气象因素，然后利用LSTM进行时间序列预测，提高了预测的准确性和可靠性\cite{ref23}。    
+变分模式分解（VMD）与LSTM的结合：Sun等人（2021）提出了一种结合变分模式分解（VMD）和LSTM技术的短期风力发电预测模型\cite{ref24}。这种混合模型显著提高了预测的准确性\cite{ref25}。
+
+
+\subsection{混合方法的创新}
+混合方法通过结合物理和统计方法，提高了短期预测的准确性，并改善了可再生能源在电网中的整合\cite{ref26}。
+这些方法通常比单独的方法更准确，但也需要更多的计算资源和更复杂的实现\cite{ref27}。
+混合预测方法的研究在学术界得到了广泛的关注。
+例如，分解集成框架下的时间序列混合预测方法及应用研究探讨了在复杂经济环境下，
+如何通过分解集成策略提高时间序列预测的准确性\cite{ref28}。此外，深度剖析与实践指南：
+CNN-LSTM混合模型在全球变暖预测领域的全方位应用展示了CNN-LSTM混合模型在气候科学领域中的强大应用潜力\cite{ref29}。
+在实际应用中，混合预测方法也展现出了其独特的优势。
+例如，数据驱动的金融时间序列混合预测模型研究整合了GARCH与机器学习技术，提高了金融时间序列预测的准确性\cite{ref30}。
+TimeMixer作为一种创新的时间序列预测模型，通过分解式多尺度混合方法，实现了长短期预测的一致性优异表现\cite{ref31}。
+专业文献中对混合预测方法的研究提供了深入的理论支持。
+例如，基于混合模型的时间序列预测方法研究提出了基于残差的时序混合预测模型和基于分解与合成的时序混合预测模型，这些模型在提高时间序列预测精度方面具有显著优势\cite{ref32}。
+
+\section{讨论}
+风力发电预测方法的多样性和复杂性要求预测者能够根据不同的预测场景选择合适的方法。
+物理模型在中长期预测中更为有效，而统计和机器学习方法在短期预测中更为常用。
+深度学习方法虽然在处理大数据和复杂模式方面具有优势，
+但也存在对大量训练数据的需求和解释性挑战。具体而言，ANN通过其多层结构，
+可以有效地学习输入数据与输出结果之间的非线性关系。
+Mabel等人（2008）收集了七个风电场的现场数据，
+并使用ANN网络方法分析和预测风电场的电力生产。该模型考虑了输入风速、
+相对湿度和能量输出变量，经过MATLAB程序建模，结果显示该模型提供了高准确度的预测\cite{ref33}。
+在SVM方面，Vapnik和Cortes（1995）首次提出了这一方法，基于统计学习和结构风险最小化理论，
+SVM通过非线性映射将输入空间转换为高维空间，能够有效处理复杂的关系\cite{ref34}。
+Ding等人（2021）提出了一种混合核最小二乘支持向量机（HKLSSVM）方法，
+方法考虑了影响风能预测的多种因素，比较结果显示该模型的性能优于其他对比模型\cite{ref35}。
+随机森林作为一种集成学习方法，通过结合多个弱分类器（决策树）来提高预测的准确性和稳定性。Lahouar和Ben Hadj Slama（2017）提出的研究表明，
+随机森林在短期风力发电预测中表现优于SVM，尤其是在处理高维数据时\cite{ref36}。
+此外，机器学习方法的优势还体现在其适应性和自我学习能力上。
+随着数据量的增加，这些模型能够不断优化自身的预测能力，适应不断变化的环境条件，从而提高风力发电的预测准确性\cite{ref37}。
+
+\subsection{研究缺口}
+尽管风力发电预测领域取得了显著进展，但仍存在一些研究缺口\cite{ref36}。
+大多数研究集中在单一、相对稳定的陆上风电场，而对于海上风电场、
+复杂地形中的风电场以及从有限规模数据中对更广泛地理区域进行准确预测的研究还不够充分\cite{ref37}。
+
+\section{结论}
+短期风力发电预测不仅是学术追求，也是实现可持续能源系统转型的实际需求\cite{ref38}。
+随着未来研究继续填补知识空白并完善现有方法，准确的风力发电预测将无疑有助于现代电网的韧性和效率，
+并促进可再生能源在我们能源结构中的整合\cite{ref39}。
+
+
+
+% 如无参考文献 请注释
+\bibliography{mybibfile}
+
+\end{adjustwidth}
+\end{document}
