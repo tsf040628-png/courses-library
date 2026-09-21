@@ -1,0 +1,1 @@
+During the import you faced PLE limitations that do not implied having more than 10 sites in scenario.
