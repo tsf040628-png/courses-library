@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="24fbfc52-a6fc-491a-9188-692e559334e9" name="Default Changelist" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="JupyterTrust" id="28b401d0-39c7-4ee9-9d20-06318905fcaa" />
+  <component name="ProjectId" id="2WgnYupT2K1zqjilbW0YzAAPHST" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/pic/论文结果图/NSGAⅡ_constrain_results/random_selection/uav_2_lkh_b_40_r_3km_p_200_i_300_random" />
+    <property name="settings.editor.selected.configurable" value="com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable" />
+  </component>
+  <component name="RunManager" selected="Python.b_20_r_1km">
+    <configuration name="MNSGA" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="bnb" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/improve" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/improve/MNSGA.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="b_10_r_1km" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="bnb" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/examples" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/examples/b_10_r_1km.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="b_20_r_1km" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="bnb" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/examples" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/examples/b_20_r_1km.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="greedy_kmeas_multi" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="bnb" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tsp_solve" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tsp_solve/greedy_kmeas_multi.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="greedy_neighbor" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="bnb" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tsp_solve" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tsp_solve/greedy_neighbor.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.b_20_r_1km" />
+        <item itemvalue="Python.b_10_r_1km" />
+        <item itemvalue="Python.MNSGA" />
+        <item itemvalue="Python.greedy_kmeas_multi" />
+        <item itemvalue="Python.greedy_neighbor" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="24fbfc52-a6fc-491a-9188-692e559334e9" name="Default Changelist" comment="" />
+      <created>1697163141404</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1697163141404</updated>
+      <workItem from="1697163144293" duration="228000" />
+      <workItem from="1697168179934" duration="70000" />
+      <workItem from="1697253895427" duration="2347000" />
+      <workItem from="1697267520147" duration="4394000" />
+      <workItem from="1698053717643" duration="107000" />
+      <workItem from="1698053956676" duration="484000" />
+      <workItem from="1698582245444" duration="134000" />
+      <workItem from="1698585492490" duration="770000" />
+      <workItem from="1698845279877" duration="625000" />
+      <workItem from="1699185753973" duration="693000" />
+      <workItem from="1699263940670" duration="1670000" />
+      <workItem from="1699269874075" duration="5088000" />
+      <workItem from="1699341872587" duration="8477000" />
+      <workItem from="1699605328007" duration="3147000" />
+      <workItem from="1699614920847" duration="5023000" />
+      <workItem from="1699769719692" duration="13254000" />
+      <workItem from="1699866089316" duration="10282000" />
+      <workItem from="1699883859361" duration="165000" />
+      <workItem from="1699941726857" duration="18462000" />
+      <workItem from="1700029067858" duration="2117000" />
+      <workItem from="1700035370429" duration="5755000" />
+      <workItem from="1700118624745" duration="8971000" />
+      <workItem from="1700138698368" duration="3169000" />
+      <workItem from="1700205652322" duration="3872000" />
+      <workItem from="1700209561935" duration="655000" />
+      <workItem from="1700210450100" duration="4382000" />
+      <workItem from="1700217127737" duration="3389000" />
+      <workItem from="1700221050948" duration="6617000" />
+      <workItem from="1700305821800" duration="4421000" />
+      <workItem from="1700554185043" duration="2806000" />
+      <workItem from="1700719173648" duration="7118000" />
+      <workItem from="1700730946193" duration="377000" />
+      <workItem from="1701066161491" duration="5027000" />
+      <workItem from="1701153746447" duration="956000" />
+      <workItem from="1701155049528" duration="4240000" />
+      <workItem from="1701172042659" duration="865000" />
+      <workItem from="1701247488230" duration="16740000" />
+      <workItem from="1701321429669" duration="51362000" />
+      <workItem from="1701446920199" duration="732000" />
+      <workItem from="1701496696014" duration="5258000" />
+      <workItem from="1701533524114" duration="1316000" />
+      <workItem from="1701570275976" duration="6069000" />
+      <workItem from="1701583658441" duration="189000" />
+      <workItem from="1701583939567" duration="14135000" />
+      <workItem from="1701668168834" duration="11669000" />
+      <workItem from="1701744730300" duration="18115000" />
+      <workItem from="1701855484601" duration="9633000" />
+      <workItem from="1701932509787" duration="9630000" />
+      <workItem from="1701949632234" duration="19317000" />
+      <workItem from="1702036533476" duration="1238000" />
+      <workItem from="1702113833229" duration="5518000" />
+      <workItem from="1702125918501" duration="326000" />
+      <workItem from="1702212673559" duration="4349000" />
+      <workItem from="1702261932113" duration="16697000" />
+      <workItem from="1702368914040" duration="6621000" />
+      <workItem from="1702436296968" duration="248000" />
+      <workItem from="1702444215888" duration="1884000" />
+      <workItem from="1702562414317" duration="1152000" />
+      <workItem from="1702704236311" duration="1256000" />
+      <workItem from="1702899742267" duration="1808000" />
+      <workItem from="1703138357888" duration="7920000" />
+      <workItem from="1704448256175" duration="306000" />
+      <workItem from="1705288164937" duration="3154000" />
+      <workItem from="1709701428809" duration="2050000" />
+      <workItem from="1709776476568" duration="13222000" />
+      <workItem from="1709863186796" duration="20640000" />
+      <workItem from="1710121442420" duration="4589000" />
+      <workItem from="1710227082636" duration="6649000" />
+      <workItem from="1710312538277" duration="4604000" />
+      <workItem from="1710329843109" duration="611000" />
+      <workItem from="1710381073891" duration="1083000" />
+      <workItem from="1710405744190" duration="828000" />
+      <workItem from="1710487642753" duration="1293000" />
+      <workItem from="1710496059664" duration="2616000" />
+      <workItem from="1710595502643" duration="1417000" />
+      <workItem from="1710753095646" duration="8086000" />
+      <workItem from="1711009081586" duration="8587000" />
+      <workItem from="1711072124508" duration="25299000" />
+      <workItem from="1711610354329" duration="5353000" />
+      <workItem from="1711770712403" duration="834000" />
+      <workItem from="1711803483940" duration="2030000" />
+      <workItem from="1712110775626" duration="3606000" />
+      <workItem from="1712455070243" duration="6713000" />
+      <workItem from="1712476230018" duration="322000" />
+      <workItem from="1712476703096" duration="193000" />
+      <workItem from="1712476921358" duration="6191000" />
+      <workItem from="1722135033075" duration="1506000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="2" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="400" y="214" key="#SSH_Configurations" timestamp="1712482654551">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="400" y="214" key="#SSH_Configurations/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712482654551" />
+    <state x="740" y="279" key="FileChooserDialogImpl" timestamp="1711677970103">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="740" y="279" key="FileChooserDialogImpl/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1711677970103" />
+    <state width="1877" height="409" key="GridCell.Tab.0.bottom" timestamp="1712483158622">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="409" key="GridCell.Tab.0.bottom/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712483158622" />
+    <state width="1493" height="323" key="GridCell.Tab.0.bottom/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1712127209214" />
+    <state width="1877" height="409" key="GridCell.Tab.0.center" timestamp="1712483158621">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="409" key="GridCell.Tab.0.center/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712483158621" />
+    <state width="1493" height="323" key="GridCell.Tab.0.center/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1712127209214" />
+    <state width="1877" height="409" key="GridCell.Tab.0.left" timestamp="1712483158621">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="409" key="GridCell.Tab.0.left/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712483158621" />
+    <state width="1493" height="323" key="GridCell.Tab.0.left/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1712127209214" />
+    <state width="1877" height="409" key="GridCell.Tab.0.right" timestamp="1712483158621">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="409" key="GridCell.Tab.0.right/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712483158621" />
+    <state width="1493" height="323" key="GridCell.Tab.0.right/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1712127209214" />
+    <state width="1877" height="359" key="GridCell.Tab.1.bottom" timestamp="1711422422176">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="359" key="GridCell.Tab.1.bottom/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1711422422176" />
+    <state width="1493" height="338" key="GridCell.Tab.1.bottom/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1709796197968" />
+    <state width="1877" height="359" key="GridCell.Tab.1.center" timestamp="1711422422176">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="359" key="GridCell.Tab.1.center/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1711422422176" />
+    <state width="1493" height="338" key="GridCell.Tab.1.center/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1709796197968" />
+    <state width="1877" height="359" key="GridCell.Tab.1.left" timestamp="1711422422176">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="359" key="GridCell.Tab.1.left/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1711422422176" />
+    <state width="1493" height="338" key="GridCell.Tab.1.left/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1709796197968" />
+    <state width="1877" height="359" key="GridCell.Tab.1.right" timestamp="1711422422176">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1877" height="359" key="GridCell.Tab.1.right/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1711422422176" />
+    <state width="1493" height="338" key="GridCell.Tab.1.right/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1709796197968" />
+    <state x="262" y="147" width="998" height="708" key="SettingsEditor" timestamp="1712483063981">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="262" y="147" width="998" height="708" key="SettingsEditor/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712483063981" />
+    <state x="924" y="159" key="SettingsEditor/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1712127249266" />
+    <state width="969" height="549" key="XDebugger.FullValuePopup" timestamp="1709801333134">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="969" height="549" key="XDebugger.FullValuePopup/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1709801333134" />
+    <state x="981" y="250" width="598" height="798" key="find.popup" timestamp="1709865358085">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="981" y="250" width="598" height="798" key="find.popup/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1709865358085" />
+    <state x="994" y="199" key="ftp.server.browser" timestamp="1712482811723">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="994" y="199" key="ftp.server.browser/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1712482811723" />
+    <state x="432" y="281" width="840" height="848" key="search.everywhere.popup" timestamp="1709865174998">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="432" y="281" width="840" height="848" key="search.everywhere.popup/1920.65.1536.864/0.0.1920.1080@0.0.1920.1080" timestamp="1709865174998" />
+    <state x="2351" y="246" width="672" height="678" key="search.everywhere.popup/1920.65.1536.864/0.0.1920.1080@1920.65.1536.864" timestamp="1709796313684" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <default-breakpoints>
+        <breakpoint type="python-exception">
+          <properties notifyOnTerminate="true" exception="BaseException">
+            <option name="notifyOnTerminate" value="true" />
+          </properties>
+        </breakpoint>
+      </default-breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/reproduce$tst.coverage" NAME="tst Coverage Results" MODIFIED="1699779804373" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/reproduce$UAV_2.coverage" NAME="UAV_2 Coverage Results" MODIFIED="1709864620276" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/bnb$bnb.coverage" NAME="bnb Coverage Results" MODIFIED="1697254291093" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/reproduce$tsp_bnb__1_.coverage" NAME="tsp_bnb (1) Coverage Results" MODIFIED="1700124250575" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$GA_bnb.coverage" NAME="GA_bnb Coverage Results" MODIFIED="1701265015306" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$greedy_neighbor.coverage" NAME="greedy_neighbor Coverage Results" MODIFIED="1711422977984" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$k_means.coverage" NAME="k-means Coverage Results" MODIFIED="1709802706959" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA_bnb_tournamentselection.coverage" NAME="NSGAⅡ_bnb_tournamentselection Coverage Results" MODIFIED="1701779149694" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA.coverage" NAME="NSGAⅡ Coverage Results" MODIFIED="1702288791563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$GA.coverage" NAME="GA Coverage Results" MODIFIED="1701424696865" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$scheduling_ga_JSHC.coverage" NAME="scheduling_ga_JSHC Coverage Results" MODIFIED="1699605746765" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/GA/genetic_algorithm_for_scheduling_problem-master" />
+    <SUITE FILE_PATH="coverage/reproduce$map_plot.coverage" NAME="map_plot Coverage Results" MODIFIED="1702036623002" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/bnb$test.coverage" NAME="test Coverage Results" MODIFIED="1698054363327" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/reproduce$b_20_r_1km.coverage" NAME="b_20_r_1km Coverage Results" MODIFIED="1712480703522" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/examples" />
+    <SUITE FILE_PATH="coverage/bnb$tsp_bnb.coverage" NAME="tsp_bnb Coverage Results" MODIFIED="1697269512772" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA_bnb_continue.coverage" NAME="NSGAⅡ_bnb_continue Coverage Results" MODIFIED="1701688294116" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$kmeans_multi_uav.coverage" NAME="kmeans_multi_uav Coverage Results" MODIFIED="1711010116464" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA_LKH_constrain.coverage" NAME="NSGAⅡ_LKH_constrain Coverage Results" MODIFIED="1705325364356" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$greedy_kmeas_multi.coverage" NAME="greedy_kmeas_multi Coverage Results" MODIFIED="1712127173460" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA_bnb.coverage" NAME="NSGAⅡ_bnb Coverage Results" MODIFIED="1701951241793" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$genetic_algorithm.coverage" NAME="genetic algorithm Coverage Results" MODIFIED="1699794403890" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/GA" />
+    <SUITE FILE_PATH="coverage/reproduce$Unittests_in_01_py.coverage" NAME="Unittests in 01.py Coverage Results" MODIFIED="1699607304869" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/GA/gene" />
+    <SUITE FILE_PATH="coverage/reproduce$NSGA_bnb_constrain.coverage" NAME="NSGAⅡ_bnb_constrain Coverage Results" MODIFIED="1702214745700" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$2_uav.coverage" NAME="2_uav Coverage Results" MODIFIED="1709886219160" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+    <SUITE FILE_PATH="coverage/reproduce$b_10_r_1km.coverage" NAME="b_10_r_1km Coverage Results" MODIFIED="1712477994146" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/examples" />
+    <SUITE FILE_PATH="coverage/reproduce$MNSGA.coverage" NAME="MNSGA Coverage Results" MODIFIED="1712127192799" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/improve" />
+    <SUITE FILE_PATH="coverage/reproduce$tsp_bnb.coverage" NAME="tsp_bnb Coverage Results" MODIFIED="1702123385945" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tsp_solve" />
+  </component>
+</project>
