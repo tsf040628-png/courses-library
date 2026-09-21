@@ -1,0 +1,247 @@
+计算整体信息量：
+
+            Arts     Appl_science   Science   Total
+Count       250      220            300       770  
+Frequency   0.3247   0.2857         0.3896    1.0  
+
+I(250,220,300) = -Σpi*log_2(pi) = 1.5731
+
+计算Status属性信息增益：
+
+  Status          Arts   Appl_science   Science   Total
+  Undergraduate   120    80             120       320  
+  Graduate        130    140            180       450  
+  Total           250    220            300       770  
+
+E(Status) = 320/770*I(120,80,120)+450/770*I(130,140,180)
+ = 0.4156*1.5613+0.5844*1.5704
+ = 1.5666
+Gain(Status) = I(250,220,300)-E(Status) = 0.0066
+
+计算Age属性信息增益：
+
+  Age     Arts   Appl_science   Science   Total
+  Old     130    0              180       310  
+  Young   120    220            120       460  
+  Total   250    220            300       770  
+
+E(Age) = 310/770*I(130,0,180)+460/770*I(120,220,120)
+ = 0.4026*0.9812+0.5974*1.5204
+ = 1.3033
+Gain(Age) = I(250,220,300)-E(Age) = 0.2699
+
+计算Gender属性信息增益：
+
+  Gender   Arts   Appl_science   Science   Total
+  Male     50     140            180       370  
+  Female   200    80             120       400  
+  Total    250    220            300       770  
+
+E(Gender) = 370/770*I(50,140,180)+400/770*I(200,80,120)
+ = 0.4805*1.4264+0.5195*1.4855
+ = 1.4571
+Gain(Gender) = I(250,220,300)-E(Gender) = 0.116
+
+计算Gpa属性信息增益：
+
+  Gpa        Arts   Appl_science   Science   Total
+  Good       200    80             300       580  
+  Exellent   50     140            0         190  
+  Total      250    220            300       770  
+
+E(Gpa) = 580/770*I(200,80,300)+190/770*I(50,140,0)
+ = 0.7532*1.4158+0.2468*0.8315
+ = 1.2716
+Gain(Gpa) = I(250,220,300)-E(Gpa) = 0.3015
+Gpa 信息增益最大，Gain(Gpa) = 0.3015
+(1) Gpa=Good
+
+  Major          Status          Age     Gender   Count
+  Arts           Graduate        Old     Female   80   
+  Arts           Undergraduate   Young   Female   120  
+  Appl_science   Undergraduate   Young   Female   80   
+  Science        Graduate        Old     Male     180  
+  Science        Undergraduate   Young   Female   120  
+
+  计算整体信息量：
+
+                Arts     Appl_science   Science   Total
+    Count       200      80             300       580  
+    Frequency   0.3448   0.1379         0.5172    1.0  
+
+  I(200,80,300) = -Σpi*log_2(pi) = 1.4158
+
+  计算Status属性信息增益：
+
+    Status          Arts   Appl_science   Science   Total
+    Undergraduate   120    80             120       320  
+    Graduate        80     0              180       260  
+    Total           200    80             300       580  
+
+  E(Status) = 320/580*I(120,80,120)+260/580*I(80,0,180)
+   = 0.5517*1.5613+0.4483*0.8905
+   = 1.2606
+  Gain(Status) = I(200,80,300)-E(Status) = 0.1552
+  计算Age属性信息增益：
+
+    Age     Arts   Appl_science   Science   Total
+    Old     80     0              180       260  
+    Young   120    80             120       320  
+    Total   200    80             300       580  
+
+  E(Age) = 260/580*I(80,0,180)+320/580*I(120,80,120)
+   = 0.4483*0.8905+0.5517*1.5613
+   = 1.2606
+  Gain(Age) = I(200,80,300)-E(Age) = 0.1552
+  计算Gender属性信息增益：
+
+    Gender   Arts   Appl_science   Science   Total
+    Male     0      0              180       180  
+    Female   200    80             120       400  
+    Total    200    80             300       580  
+
+  E(Gender) = 180/580*I(0,0,180)+400/580*I(200,80,120)
+   = 0.3103*0.0+0.6897*1.4855
+   = 1.0245
+  Gain(Gender) = I(200,80,300)-E(Gender) = 0.3913
+
+  Gender 信息增益最大，Gain(Gender) = 0.3913
+  (1) Gender=Male
+
+    Major     Status     Age   Count
+    Science   Graduate   Old   180  
+
+    此时Major只有一个取值，故取 Major=Science，停止分割
+  (2) Gender=Female
+
+    Major          Status          Age     Count
+    Arts           Graduate        Old     80   
+    Arts           Undergraduate   Young   120  
+    Appl_science   Undergraduate   Young   80   
+    Science        Undergraduate   Young   120  
+
+    计算整体信息量：
+
+                    Arts   Appl_science   Science   Total
+        Count       200    80             120       400  
+        Frequency   0.5    0.2            0.3       1.0  
+
+    I(200,80,120) = -Σpi*log_2(pi) = 1.4855
+
+    计算Status属性信息增益：
+
+      Status          Arts   Appl_science   Science   Total
+      Undergraduate   120    80             120       320  
+      Graduate        80     0              0         80   
+      Total           200    80             120       400  
+
+    E(Status) = 320/400*I(120,80,120)+80/400*I(80,0,0)
+     = 0.8*1.5613+0.2*0.0
+     = 1.249
+    Gain(Status) = I(200,80,120)-E(Status) = 0.2365
+    计算Age属性信息增益：
+
+      Age     Arts   Appl_science   Science   Total
+      Old     80     0              0         80   
+      Young   120    80             120       320  
+      Total   200    80             120       400  
+
+    E(Age) = 80/400*I(80,0,0)+320/400*I(120,80,120)
+     = 0.2*0.0+0.8*1.5613
+     = 1.249
+    Gain(Age) = I(200,80,120)-E(Age) = 0.2365
+
+  
+  Status 信息增益最大，Gain(Status) = 0.2365
+    (1) Status=Undergraduate
+
+      Major          Age     Count
+      Arts           Young   120  
+      Appl_science   Young   80   
+      Science        Young   120  
+
+      按照多数投票原则，此时可以取 Major=Arts，停止分割
+    (2) Status=Graduate
+
+      Major   Age   Count
+      Arts    Old   80   
+
+      此时Major只有一个取值，故取 Major=Arts，停止分割
+(2) Gpa=Exellent
+
+  Major          Status     Age     Gender   Count
+  Arts           Graduate   Old     Male     50   
+  Appl_science   Graduate   Young   Male     140  
+
+  计算整体信息量：
+
+                Arts     Appl_science   Total
+    Count       50       140            190  
+    Frequency   0.2632   0.7368         1.0  
+
+  I(50,140) = -Σpi*log_2(pi) = 0.8315
+
+  计算Status属性信息增益：
+
+    Status     Arts   Appl_science   Total
+    Graduate   50     140            190  
+    Total      50     140            190  
+
+  E(Status) = 190/190*I(50,140)
+   = 1.0*0.8315
+   = 0.8315
+  Gain(Status) = I(50,140)-E(Status) = 0.0001
+  计算Age属性信息增益：
+
+    Age     Arts   Appl_science   Total
+    Old     50     0              50   
+    Young   0      140            140  
+    Total   50     140            190  
+
+  E(Age) = 50/190*I(50,0)+140/190*I(0,140)
+   = 0.2632*0.0+0.7368*0.0
+   = 0.0
+  Gain(Age) = I(50,140)-E(Age) = 0.8315
+  计算Gender属性信息增益：
+
+    Gender   Arts   Appl_science   Total
+    Male     50     140            190  
+    Total    50     140            190  
+
+  E(Gender) = 190/190*I(50,140)
+   = 1.0*0.8315
+   = 0.8315
+  Gain(Gender) = I(50,140)-E(Gender) = 0.0001
+
+  Age 信息增益最大，Gain(Age) = 0.8315
+  (1) Age=Old
+
+    Major   Status     Gender   Count
+    Arts    Graduate   Male     50   
+
+    此时Major只有一个取值，故取 Major=Arts，停止分割
+  (2) Age=Young
+
+    Major          Status     Gender   Count
+    Appl_science   Graduate   Male     140  
+
+    此时Major只有一个取值，故取 Major=Appl_science，停止分割
+
+综上所述，生成的判定树如下：
+Gpa
+├── Good
+│   └── Gender
+│       ├── Male
+│       │   └── Science
+│       └── Female
+│           └── Status
+│               ├── Undergraduate
+│               │   └── Arts
+│               └── Graduate
+│                   └── Arts
+└── Exellent
+    └── Age
+        ├── Old
+        │   └── Arts
+        └── Young
+            └── Appl_science

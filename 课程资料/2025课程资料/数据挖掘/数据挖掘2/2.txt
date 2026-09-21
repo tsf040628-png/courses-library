@@ -1,0 +1,285 @@
+计算整体信息量：
+
+            Arts      Appl_science   Science   Total
+Count       350       250            300       900  
+Frequency   0.38889   0.27778        0.33333   1.0  
+
+I(350,250,300) = -Σpi*log_2(pi) = 1.57154
+
+计算Status属性信息增益：
+
+  Status          Arts   Science   Appl_science   Total
+  Graduate        230    180       140            550  
+  Undergraduate   120    120       110            350  
+  Total           350    300       250            900  
+
+E(Status) = 550/900*I(230,180,140)+350/900*I(120,120,110)
+ = 0.61111*1.55584+0.38889*1.58377
+ = 1.5667
+Gain(Status) = I(350,250,300)-E(Status) = 0.00484
+
+计算Age属性信息增益：
+
+  Age     Arts   Science   Appl_science   Total
+  Young   120    120       250            490  
+  Old     230    180       0              410  
+  Total   350    300       250            900  
+
+E(Age) = 490/900*I(120,120,250)+410/900*I(230,180,0)
+ = 0.54444*1.4895+0.45556*0.98925
+ = 1.2616
+Gain(Age) = I(350,250,300)-E(Age) = 0.30994
+
+计算Gender属性信息增益：
+
+  Gender   Arts   Science   Appl_science   Total
+  Female   200    120       110            430  
+  Male     150    180       140            470  
+  Total    350    300       250            900  
+
+E(Gender) = 430/900*I(200,120,110)+470/900*I(150,180,140)
+ = 0.47778*1.53064+0.52222*1.57661
+ = 1.55465
+Gain(Gender) = I(350,250,300)-E(Gender) = 0.0169
+
+计算Gpa属性信息增益：
+
+  Gpa        Arts   Science   Appl_science   Total
+  Exellent   150    0         140            290  
+  Good       200    300       110            610  
+  Total      350    300       250            900  
+
+E(Gpa) = 290/900*I(150,0,140)+610/900*I(200,300,110)
+ = 0.32222*0.99914+0.67778*1.47665
+ = 1.32279
+Gain(Gpa) = I(350,250,300)-E(Gpa) = 0.24875
+Age 信息增益最大，Gain(Age) = 0.30994
+(1) Age=Young
+
+  Major          Status          Gender   Gpa        Count
+  Arts           Undergraduate   Female   Good       120  
+  Appl_science   Graduate        Male     Exellent   140  
+  Appl_science   Undergraduate   Female   Good       110  
+  Science        Undergraduate   Female   Good       120  
+
+  计算整体信息量：
+
+                Arts     Appl_science   Science   Total
+    Count       120      250            120       490  
+    Frequency   0.2449   0.5102         0.2449    1.0  
+
+  I(120,250,120) = -Σpi*log_2(pi) = 1.4895
+
+  计算Status属性信息增益：
+
+    Status          Arts   Science   Appl_science   Total
+    Graduate        0      0         140            140  
+    Undergraduate   120    120       110            350  
+    Total           120    120       250            490  
+
+  E(Status) = 140/490*I(0,0,140)+350/490*I(120,120,110)
+   = 0.28571*0.0+0.71429*1.58377
+   = 1.13127
+  Gain(Status) = I(120,250,120)-E(Status) = 0.35823
+  计算Gender属性信息增益：
+
+    Gender   Arts   Science   Appl_science   Total
+    Female   120    120       110            350  
+    Male     0      0         140            140  
+    Total    120    120       250            490  
+
+  E(Gender) = 350/490*I(120,120,110)+140/490*I(0,0,140)
+   = 0.71429*1.58377+0.28571*0.0
+   = 1.13127
+  Gain(Gender) = I(120,250,120)-E(Gender) = 0.35823
+  计算Gpa属性信息增益：
+
+    Gpa        Arts   Science   Appl_science   Total
+    Exellent   0      0         140            140  
+    Good       120    120       110            350  
+    Total      120    120       250            490  
+
+  E(Gpa) = 140/490*I(0,0,140)+350/490*I(120,120,110)
+   = 0.28571*0.0+0.71429*1.58377
+   = 1.13127
+  Gain(Gpa) = I(120,250,120)-E(Gpa) = 0.35823
+
+  Status 信息增益最大，Gain(Status) = 0.35823
+  (1) Status=Graduate
+
+    Major          Gender   Gpa        Count
+    Appl_science   Male     Exellent   140  
+
+    此时Major只有一个取值，故取 Major=Appl_science，停止分割
+  (2) Status=Undergraduate
+
+    Major          Gender   Gpa    Count
+    Arts           Female   Good   120  
+    Appl_science   Female   Good   110  
+    Science        Female   Good   120  
+
+    计算整体信息量：
+
+                    Arts      Appl_science   Science   Total
+        Count       120       110            120       350  
+        Frequency   0.34286   0.31429        0.34286   1.0  
+
+    I(120,110,120) = -Σpi*log_2(pi) = 1.58377
+
+    计算Gender属性信息增益：
+
+      Gender   Arts   Science   Appl_science   Total
+      Female   120    120       110            350  
+      Total    120    120       110            350  
+
+    E(Gender) = 350/350*I(120,120,110)
+     = 1.0*1.58377
+     = 1.58377
+    Gain(Gender) = I(120,110,120)-E(Gender) = 0.0
+    计算Gpa属性信息增益：
+
+      Gpa     Arts   Science   Appl_science   Total
+      Good    120    120       110            350  
+      Total   120    120       110            350  
+
+    E(Gpa) = 350/350*I(120,120,110)
+     = 1.0*1.58377
+     = 1.58377
+    Gain(Gpa) = I(120,110,120)-E(Gpa) = 0.0
+
+  
+  Gender 信息增益最大，Gain(Gender) = 0.0
+    (1) Gender=Female
+
+      Major          Gpa    Count
+      Arts           Good   120  
+      Appl_science   Good   110  
+      Science        Good   120  
+
+      按照多数投票原则，此时可以取 Major=Arts，停止分割
+(2) Age=Old
+
+  Major     Status     Gender   Gpa        Count
+  Arts      Graduate   Female   Good       80   
+  Arts      Graduate   Male     Exellent   150  
+  Science   Graduate   Male     Good       180  
+
+  计算整体信息量：
+
+                Arts      Science   Total
+    Count       230       180       410  
+    Frequency   0.56098   0.43902   1.0  
+
+  I(230,180) = -Σpi*log_2(pi) = 0.98924
+
+  计算Status属性信息增益：
+
+    Status     Arts   Science   Total
+    Graduate   230    180       410  
+    Total      230    180       410  
+
+  E(Status) = 410/410*I(230,180)
+   = 1.0*0.98925
+   = 0.98925
+  Gain(Status) = I(230,180)-E(Status) = -0.0
+  计算Gender属性信息增益：
+
+    Gender   Arts   Science   Total
+    Female   80     0         80   
+    Male     150    180       330  
+    Total    230    180       410  
+
+  E(Gender) = 80/410*I(80,0)+330/410*I(150,180)
+   = 0.19512*0.0+0.80488*0.99403
+   = 0.80007
+  Gain(Gender) = I(230,180)-E(Gender) = 0.18917
+  计算Gpa属性信息增益：
+
+    Gpa        Arts   Science   Total
+    Exellent   150    0         150  
+    Good       80     180       260  
+    Total      230    180       410  
+
+  E(Gpa) = 150/410*I(150,0)+260/410*I(80,180)
+   = 0.36585*0.0+0.63415*0.89049
+   = 0.5647
+  Gain(Gpa) = I(230,180)-E(Gpa) = 0.42454
+
+  Gpa 信息增益最大，Gain(Gpa) = 0.42454
+  (1) Gpa=Exellent
+
+    Major   Status     Gender   Count
+    Arts    Graduate   Male     150  
+
+    此时Major只有一个取值，故取 Major=Arts，停止分割
+  (2) Gpa=Good
+
+    Major     Status     Gender   Count
+    Arts      Graduate   Female   80   
+    Science   Graduate   Male     180  
+
+    计算整体信息量：
+
+                    Arts      Science   Total
+        Count       80        180       260  
+        Frequency   0.30769   0.69231   1.0  
+
+    I(80,180) = -Σpi*log_2(pi) = 0.89049
+
+    计算Status属性信息增益：
+
+      Status     Arts   Science   Total
+      Graduate   80     180       260  
+      Total      80     180       260  
+
+    E(Status) = 260/260*I(80,180)
+     = 1.0*0.89049
+     = 0.89049
+    Gain(Status) = I(80,180)-E(Status) = -0.0
+    计算Gender属性信息增益：
+
+      Gender   Arts   Science   Total
+      Female   80     0         80   
+      Male     0      180       180  
+      Total    80     180       260  
+
+    E(Gender) = 80/260*I(80,0)+180/260*I(0,180)
+     = 0.30769*0.0+0.69231*0.0
+     = 0.0
+    Gain(Gender) = I(80,180)-E(Gender) = 0.89049
+
+  
+  Gender 信息增益最大，Gain(Gender) = 0.89049
+    (1) Gender=Female
+
+      Major   Status     Count
+      Arts    Graduate   80   
+
+      此时Major只有一个取值，故取 Major=Arts，停止分割
+    (2) Gender=Male
+
+      Major     Status     Count
+      Science   Graduate   180  
+
+      此时Major只有一个取值，故取 Major=Science，停止分割
+
+综上所述，生成的判定树如下：
+Age
+├── Young
+│   └── Status
+│       ├── Graduate
+│       │   └── Appl_science
+│       └── Undergraduate
+│           └── Gender
+│               └── Female
+│                   └── Arts
+└── Old
+    └── Gpa
+        ├── Exellent
+        │   └── Arts
+        └── Good
+            └── Gender
+                ├── Female
+                │   └── Arts
+                └── Male
+                    └── Science

@@ -1,0 +1,1050 @@
+讨论 Status[S, w]^ Gender[S, w]^ Age[S, w]=>Major[S, w] 的情况：
+
+Status          Gender   Age     Major          Count
+Graduate        Female   Old     Arts           80   
+Graduate        Male     Old     Arts           50   
+Undergraduate   Female   Young   Arts           120  
+Graduate        Male     Young   Appl_science   140  
+Undergraduate   Female   Young   Appl_science   80   
+Graduate        Male     Old     Science        180  
+Undergraduate   Female   Young   Science        120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Major 取不同值的情况
+
+(1) Major = Arts
+
+  Status          Gender   Age     Count
+  Graduate        Female   Old     80   
+  Graduate        Male     Old     50   
+  Undergraduate   Female   Young   120  
+
+  频繁1项集:
+  L1={
+    Gender=Female:200,
+  }
+  未找到频繁2项集
+
+(2) Major = Appl_science
+
+  Status          Gender   Age     Count
+  Graduate        Male     Young   140  
+  Undergraduate   Female   Young   80   
+
+  频繁1项集:
+  L1={
+    Age=Young:220,
+  }
+  未找到频繁2项集
+
+(3) Major = Science
+
+  Status          Gender   Age     Count
+  Graduate        Male     Old     180  
+  Undergraduate   Female   Young   120  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:180,
+    Gender=Male:180,
+    Age=Old:180,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Graduate, Gender=Male): 180,
+    (Status=Graduate, Age=Old): 180,
+    (Gender=Male, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Status(S, Graduate) ^ Gender(S, Male) => Major(S, Science) [s=180/770=23.3766%, c=180/370=48.6486%]
+  Status(S, Graduate) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/310=58.0645%]
+  Gender(S, Male) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/230=78.2609%]
+  频繁2项集:
+  L2={
+    (Gender=Male, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Status=Graduate, Gender=Male, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/230=78.2609%]
+  频繁3项集:
+  L3={
+    (Status=Graduate, Gender=Male, Age=Old): 180,
+  }
+
+因此，所有强关联规则为：
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/230=78.2609%]
+
+------------------------------------------------------------
+讨论 Status[S, w]^ Gpa[S, w]^ Age[S, w]=>Major[S, w] 的情况：
+
+Status          Gpa        Age     Major          Count
+Graduate        Good       Old     Arts           80   
+Graduate        Exellent   Old     Arts           50   
+Undergraduate   Good       Young   Arts           120  
+Graduate        Exellent   Young   Appl_science   140  
+Undergraduate   Good       Young   Appl_science   80   
+Graduate        Good       Old     Science        180  
+Undergraduate   Good       Young   Science        120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Major 取不同值的情况
+
+(1) Major = Arts
+
+  Status          Gpa        Age     Count
+  Graduate        Good       Old     80   
+  Graduate        Exellent   Old     50   
+  Undergraduate   Good       Young   120  
+
+  频繁1项集:
+  L1={
+    Gpa=Good:200,
+  }
+  未找到频繁2项集
+
+(2) Major = Appl_science
+
+  Status          Gpa        Age     Count
+  Graduate        Exellent   Young   140  
+  Undergraduate   Good       Young   80   
+
+  频繁1项集:
+  L1={
+    Age=Young:220,
+  }
+  未找到频繁2项集
+
+(3) Major = Science
+
+  Status          Gpa    Age     Count
+  Graduate        Good   Old     180  
+  Undergraduate   Good   Young   120  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:180,
+    Gpa=Good:300,
+    Age=Old:180,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Graduate, Gpa=Good): 180,
+    (Status=Graduate, Age=Old): 180,
+    (Gpa=Good, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Status(S, Graduate) ^ Gpa(S, Good) => Major(S, Science) [s=180/770=23.3766%, c=180/260=69.2308%]
+  Status(S, Graduate) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/310=58.0645%]
+  Gpa(S, Good) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/260=69.2308%]
+  未找到频繁2项集
+
+未找到符合要求的强关联规则！
+
+------------------------------------------------------------
+讨论 Gender[S, w]^ Gpa[S, w]^ Age[S, w]=>Major[S, w] 的情况：
+
+Gender   Gpa        Age     Major          Count
+Female   Good       Old     Arts           80   
+Male     Exellent   Old     Arts           50   
+Female   Good       Young   Arts           120  
+Male     Exellent   Young   Appl_science   140  
+Female   Good       Young   Appl_science   80   
+Male     Good       Old     Science        180  
+Female   Good       Young   Science        120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Major 取不同值的情况
+
+(1) Major = Arts
+
+  Gender   Gpa        Age     Count
+  Female   Good       Old     80   
+  Male     Exellent   Old     50   
+  Female   Good       Young   120  
+
+  频繁1项集:
+  L1={
+    Gender=Female:200,
+    Gpa=Good:200,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gender=Female, Gpa=Good): 200,
+  }
+  计算频繁2项集置信度：
+  Gender(S, Female) ^ Gpa(S, Good) => Major(S, Arts) [s=200/770=25.974%, c=200/400=50.0%]
+  未找到频繁2项集
+
+(2) Major = Appl_science
+
+  Gender   Gpa        Age     Count
+  Male     Exellent   Young   140  
+  Female   Good       Young   80   
+
+  频繁1项集:
+  L1={
+    Age=Young:220,
+  }
+  未找到频繁2项集
+
+(3) Major = Science
+
+  Gender   Gpa    Age     Count
+  Male     Good   Old     180  
+  Female   Good   Young   120  
+
+  频繁1项集:
+  L1={
+    Gender=Male:180,
+    Gpa=Good:300,
+    Age=Old:180,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gender=Male, Gpa=Good): 180,
+    (Gender=Male, Age=Old): 180,
+    (Gpa=Good, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Gender(S, Male) ^ Gpa(S, Good) => Major(S, Science) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gender(S, Male) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/230=78.2609%]
+  Gpa(S, Good) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/260=69.2308%]
+  频繁2项集:
+  L2={
+    (Gender=Male, Gpa=Good): 180,
+    (Gender=Male, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Gender=Male, Gpa=Good, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Gender=Male, Gpa=Good, Age=Old): 180,
+  }
+
+因此，所有强关联规则为：
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Gender[S, w]^ Age[S, w]=>Status[S, w] 的情况：
+
+Major          Gender   Age     Status          Count
+Arts           Female   Old     Graduate        80   
+Arts           Male     Old     Graduate        50   
+Arts           Female   Young   Undergraduate   120  
+Appl_science   Male     Young   Graduate        140  
+Appl_science   Female   Young   Undergraduate   80   
+Science        Male     Old     Graduate        180  
+Science        Female   Young   Undergraduate   120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Status 取不同值的情况
+
+(1) Status = Undergraduate
+
+  Major          Gender   Age     Count
+  Arts           Female   Young   120  
+  Appl_science   Female   Young   80   
+  Science        Female   Young   120  
+
+  频繁1项集:
+  L1={
+    Gender=Female:320,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gender=Female, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Gender(S, Female) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Gender=Female, Age=Young): 320,
+  }
+  未找到频繁3项集
+
+(2) Status = Graduate
+
+  Major          Gender   Age     Count
+  Arts           Female   Old     80   
+  Arts           Male     Old     50   
+  Appl_science   Male     Young   140  
+  Science        Male     Old     180  
+
+  频繁1项集:
+  L1={
+    Major=Science:180,
+    Gender=Male:370,
+    Age=Old:310,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Science, Gender=Male): 180,
+    (Major=Science, Age=Old): 180,
+    (Gender=Male, Age=Old): 230,
+  }
+  计算频繁2项集置信度：
+  Major(S, Science) ^ Gender(S, Male) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  Major(S, Science) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gender(S, Male) ^ Age(S, Old) => Status(S, Graduate) [s=230/770=29.8701%, c=230/230=100.0%]
+  频繁2项集:
+  L2={
+    (Major=Science, Gender=Male): 180,
+    (Major=Science, Age=Old): 180,
+    (Gender=Male, Age=Old): 230,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Gender=Male, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Gender=Male, Age=Old): 180,
+  }
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Gpa[S, w]^ Age[S, w]=>Status[S, w] 的情况：
+
+Major          Gpa        Age     Status          Count
+Arts           Good       Old     Graduate        80   
+Arts           Exellent   Old     Graduate        50   
+Arts           Good       Young   Undergraduate   120  
+Appl_science   Exellent   Young   Graduate        140  
+Appl_science   Good       Young   Undergraduate   80   
+Science        Good       Old     Graduate        180  
+Science        Good       Young   Undergraduate   120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Status 取不同值的情况
+
+(1) Status = Undergraduate
+
+  Major          Gpa    Age     Count
+  Arts           Good   Young   120  
+  Appl_science   Good   Young   80   
+  Science        Good   Young   120  
+
+  频繁1项集:
+  L1={
+    Gpa=Good:320,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gpa=Good, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Gpa(S, Good) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Gpa=Good, Age=Young): 320,
+  }
+  未找到频繁3项集
+
+(2) Status = Graduate
+
+  Major          Gpa        Age     Count
+  Arts           Good       Old     80   
+  Arts           Exellent   Old     50   
+  Appl_science   Exellent   Young   140  
+  Science        Good       Old     180  
+
+  频繁1项集:
+  L1={
+    Major=Science:180,
+    Gpa=Good:260,
+    Gpa=Exellent:190,
+    Age=Old:310,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Science, Gpa=Good): 180,
+    (Major=Science, Age=Old): 180,
+    (Gpa=Good, Age=Old): 260,
+  }
+  计算频繁2项集置信度：
+  Major(S, Science) ^ Gpa(S, Good) => Status(S, Graduate) [s=180/770=23.3766%, c=180/300=60.0%]
+  Major(S, Science) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=260/770=33.7662%, c=260/260=100.0%]
+  频繁2项集:
+  L2={
+    (Major=Science, Age=Old): 180,
+    (Gpa=Good, Age=Old): 260,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Gpa=Good, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Gpa=Good, Age=Old): 180,
+  }
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Gender[S, w]^ Gpa[S, w]^ Age[S, w]=>Status[S, w] 的情况：
+
+Gender   Gpa        Age     Status          Count
+Female   Good       Old     Graduate        80   
+Male     Exellent   Old     Graduate        50   
+Female   Good       Young   Undergraduate   320  
+Male     Exellent   Young   Graduate        140  
+Male     Good       Old     Graduate        180  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Status 取不同值的情况
+
+(1) Status = Undergraduate
+
+  Gender   Gpa    Age     Count
+  Female   Good   Young   320  
+
+  频繁1项集:
+  L1={
+    Gender=Female:320,
+    Gpa=Good:320,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gender=Female, Gpa=Good): 320,
+    (Gender=Female, Age=Young): 320,
+    (Gpa=Good, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Gender(S, Female) ^ Gpa(S, Good) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/400=80.0%]
+  Gender(S, Female) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gpa(S, Good) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Gender=Female, Gpa=Good): 320,
+    (Gender=Female, Age=Young): 320,
+    (Gpa=Good, Age=Young): 320,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Gender=Female, Gpa=Good, Age=Young): 320,
+  }
+  计算频繁3项集置信度：
+  Gender(S, Female) ^ Gpa(S, Good) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁3项集:
+  L3={
+    (Gender=Female, Gpa=Good, Age=Young): 320,
+  }
+
+(2) Status = Graduate
+
+  Gender   Gpa        Age     Count
+  Female   Good       Old     80   
+  Male     Exellent   Old     50   
+  Male     Exellent   Young   140  
+  Male     Good       Old     180  
+
+  频繁1项集:
+  L1={
+    Gender=Male:370,
+    Gpa=Good:260,
+    Gpa=Exellent:190,
+    Age=Old:310,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Gender=Male, Gpa=Exellent): 190,
+    (Gender=Male, Gpa=Good): 180,
+    (Gender=Male, Age=Old): 230,
+    (Gpa=Good, Age=Old): 260,
+  }
+  计算频繁2项集置信度：
+  Gender(S, Male) ^ Gpa(S, Exellent) => Status(S, Graduate) [s=190/770=24.6753%, c=190/190=100.0%]
+  Gender(S, Male) ^ Gpa(S, Good) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gender(S, Male) ^ Age(S, Old) => Status(S, Graduate) [s=230/770=29.8701%, c=230/230=100.0%]
+  Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=260/770=33.7662%, c=260/260=100.0%]
+  频繁2项集:
+  L2={
+    (Gender=Male, Gpa=Exellent): 190,
+    (Gender=Male, Gpa=Good): 180,
+    (Gender=Male, Age=Old): 230,
+    (Gpa=Good, Age=Old): 260,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Gender=Male, Gpa=Good, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Gender=Male, Gpa=Good, Age=Old): 180,
+  }
+
+因此，所有强关联规则为：
+  Gender(S, Female) ^ Gpa(S, Good) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Status[S, w]^ Age[S, w]=>Gender[S, w] 的情况：
+
+Major          Status          Age     Gender   Count
+Arts           Graduate        Old     Female   80   
+Arts           Graduate        Old     Male     50   
+Arts           Undergraduate   Young   Female   120  
+Appl_science   Graduate        Young   Male     140  
+Appl_science   Undergraduate   Young   Female   80   
+Science        Graduate        Old     Male     180  
+Science        Undergraduate   Young   Female   120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gender 取不同值的情况
+
+(1) Gender = Male
+
+  Major          Status     Age     Count
+  Arts           Graduate   Old     50   
+  Appl_science   Graduate   Young   140  
+  Science        Graduate   Old     180  
+
+  频繁1项集:
+  L1={
+    Major=Science:180,
+    Status=Graduate:370,
+    Age=Old:230,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Science, Status=Graduate): 180,
+    (Major=Science, Age=Old): 180,
+    (Status=Graduate, Age=Old): 230,
+  }
+  计算频繁2项集置信度：
+  Major(S, Science) ^ Status(S, Graduate) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+  Major(S, Science) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+  Status(S, Graduate) ^ Age(S, Old) => Gender(S, Male) [s=230/770=29.8701%, c=230/310=74.1935%]
+  频繁2项集:
+  L2={
+    (Major=Science, Status=Graduate): 180,
+    (Major=Science, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Status=Graduate, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Status=Graduate, Age=Old): 180,
+  }
+
+(2) Gender = Female
+
+  Major          Status          Age     Count
+  Arts           Graduate        Old     80   
+  Arts           Undergraduate   Young   120  
+  Appl_science   Undergraduate   Young   80   
+  Science        Undergraduate   Young   120  
+
+  频繁1项集:
+  L1={
+    Major=Arts:200,
+    Status=Undergraduate:320,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Undergraduate, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Status(S, Undergraduate) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Status=Undergraduate, Age=Young): 320,
+  }
+  未找到频繁3项集
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Gpa[S, w]^ Age[S, w]=>Gender[S, w] 的情况：
+
+Major          Gpa        Age     Gender   Count
+Arts           Good       Old     Female   80   
+Arts           Exellent   Old     Male     50   
+Arts           Good       Young   Female   120  
+Appl_science   Exellent   Young   Male     140  
+Appl_science   Good       Young   Female   80   
+Science        Good       Old     Male     180  
+Science        Good       Young   Female   120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gender 取不同值的情况
+
+(1) Gender = Male
+
+  Major          Gpa        Age     Count
+  Arts           Exellent   Old     50   
+  Appl_science   Exellent   Young   140  
+  Science        Good       Old     180  
+
+  频繁1项集:
+  L1={
+    Major=Science:180,
+    Gpa=Exellent:190,
+    Gpa=Good:180,
+    Age=Old:230,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Science, Gpa=Good): 180,
+    (Major=Science, Age=Old): 180,
+    (Gpa=Good, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Major(S, Science) ^ Gpa(S, Good) => Gender(S, Male) [s=180/770=23.3766%, c=180/300=60.0%]
+  Major(S, Science) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/260=69.2308%]
+  频繁2项集:
+  L2={
+    (Major=Science, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Gpa=Good, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Gpa=Good, Age=Old): 180,
+  }
+
+(2) Gender = Female
+
+  Major          Gpa    Age     Count
+  Arts           Good   Old     80   
+  Arts           Good   Young   120  
+  Appl_science   Good   Young   80   
+  Science        Good   Young   120  
+
+  频繁1项集:
+  L1={
+    Major=Arts:200,
+    Gpa=Good:400,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Arts, Gpa=Good): 200,
+    (Gpa=Good, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Major(S, Arts) ^ Gpa(S, Good) => Gender(S, Female) [s=200/770=25.974%, c=200/200=100.0%]
+  Gpa(S, Good) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Major=Arts, Gpa=Good): 200,
+    (Gpa=Good, Age=Young): 320,
+  }
+  未找到频繁3项集
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Status[S, w]^ Gpa[S, w]^ Age[S, w]=>Gender[S, w] 的情况：
+
+Status          Gpa        Age     Gender   Count
+Graduate        Good       Old     Female   80   
+Graduate        Exellent   Old     Male     50   
+Undergraduate   Good       Young   Female   320  
+Graduate        Exellent   Young   Male     140  
+Graduate        Good       Old     Male     180  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gender 取不同值的情况
+
+(1) Gender = Male
+
+  Status     Gpa        Age     Count
+  Graduate   Exellent   Old     50   
+  Graduate   Exellent   Young   140  
+  Graduate   Good       Old     180  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:370,
+    Gpa=Exellent:190,
+    Gpa=Good:180,
+    Age=Old:230,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Graduate, Gpa=Exellent): 190,
+    (Status=Graduate, Gpa=Good): 180,
+    (Status=Graduate, Age=Old): 230,
+    (Gpa=Good, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Status(S, Graduate) ^ Gpa(S, Exellent) => Gender(S, Male) [s=190/770=24.6753%, c=190/190=100.0%]
+  Status(S, Graduate) ^ Gpa(S, Good) => Gender(S, Male) [s=180/770=23.3766%, c=180/260=69.2308%]
+  Status(S, Graduate) ^ Age(S, Old) => Gender(S, Male) [s=230/770=29.8701%, c=230/310=74.1935%]
+  Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/260=69.2308%]
+  频繁2项集:
+  L2={
+    (Status=Graduate, Gpa=Exellent): 190,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Status=Graduate, Gpa=Good, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Status(S, Graduate) ^ Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/260=69.2308%]
+  未找到频繁3项集
+
+(2) Gender = Female
+
+  Status          Gpa    Age     Count
+  Graduate        Good   Old     80   
+  Undergraduate   Good   Young   320  
+
+  频繁1项集:
+  L1={
+    Status=Undergraduate:320,
+    Gpa=Good:400,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Undergraduate, Gpa=Good): 320,
+    (Status=Undergraduate, Age=Young): 320,
+    (Gpa=Good, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Status(S, Undergraduate) ^ Gpa(S, Good) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  Status(S, Undergraduate) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gpa(S, Good) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Status=Undergraduate, Gpa=Good): 320,
+    (Status=Undergraduate, Age=Young): 320,
+    (Gpa=Good, Age=Young): 320,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Status=Undergraduate, Gpa=Good, Age=Young): 320,
+  }
+  计算频繁3项集置信度：
+  Status(S, Undergraduate) ^ Gpa(S, Good) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁3项集:
+  L3={
+    (Status=Undergraduate, Gpa=Good, Age=Young): 320,
+  }
+
+因此，所有强关联规则为：
+  Status(S, Undergraduate) ^ Gpa(S, Good) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Status[S, w]^ Age[S, w]=>Gpa[S, w] 的情况：
+
+Major          Status          Age     Gpa        Count
+Arts           Graduate        Old     Good       80   
+Arts           Graduate        Old     Exellent   50   
+Arts           Undergraduate   Young   Good       120  
+Appl_science   Graduate        Young   Exellent   140  
+Appl_science   Undergraduate   Young   Good       80   
+Science        Graduate        Old     Good       180  
+Science        Undergraduate   Young   Good       120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gpa 取不同值的情况
+
+(1) Gpa = Good
+
+  Major          Status          Age     Count
+  Arts           Graduate        Old     80   
+  Arts           Undergraduate   Young   120  
+  Appl_science   Undergraduate   Young   80   
+  Science        Graduate        Old     180  
+  Science        Undergraduate   Young   120  
+
+  频繁1项集:
+  L1={
+    Major=Arts:200,
+    Major=Science:300,
+    Status=Graduate:260,
+    Status=Undergraduate:320,
+    Age=Old:260,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Science, Status=Graduate): 180,
+    (Major=Science, Age=Old): 180,
+    (Status=Graduate, Age=Old): 260,
+    (Status=Undergraduate, Age=Young): 320,
+  }
+  计算频繁2项集置信度：
+  Major(S, Science) ^ Status(S, Graduate) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  Major(S, Science) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  Status(S, Graduate) ^ Age(S, Old) => Gpa(S, Good) [s=260/770=33.7662%, c=260/310=83.871%]
+  Status(S, Undergraduate) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  频繁2项集:
+  L2={
+    (Major=Science, Status=Graduate): 180,
+    (Major=Science, Age=Old): 180,
+    (Status=Graduate, Age=Old): 260,
+    (Status=Undergraduate, Age=Young): 320,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Status=Graduate, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Status=Graduate, Age=Old): 180,
+  }
+
+(2) Gpa = Exellent
+
+  Major          Status     Age     Count
+  Arts           Graduate   Old     50   
+  Appl_science   Graduate   Young   140  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:190,
+  }
+  未找到频繁2项集
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Major[S, w]^ Gender[S, w]^ Age[S, w]=>Gpa[S, w] 的情况：
+
+Major          Gender   Age     Gpa        Count
+Arts           Female   Old     Good       80   
+Arts           Male     Old     Exellent   50   
+Arts           Female   Young   Good       120  
+Appl_science   Male     Young   Exellent   140  
+Appl_science   Female   Young   Good       80   
+Science        Male     Old     Good       180  
+Science        Female   Young   Good       120  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gpa 取不同值的情况
+
+(1) Gpa = Good
+
+  Major          Gender   Age     Count
+  Arts           Female   Old     80   
+  Arts           Female   Young   120  
+  Appl_science   Female   Young   80   
+  Science        Male     Old     180  
+  Science        Female   Young   120  
+
+  频繁1项集:
+  L1={
+    Major=Arts:200,
+    Major=Science:300,
+    Gender=Female:400,
+    Gender=Male:180,
+    Age=Old:260,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Major=Arts, Gender=Female): 200,
+    (Major=Science, Gender=Male): 180,
+    (Major=Science, Age=Old): 180,
+    (Gender=Female, Age=Young): 320,
+    (Gender=Male, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Major(S, Arts) ^ Gender(S, Female) => Gpa(S, Good) [s=200/770=25.974%, c=200/200=100.0%]
+  Major(S, Science) ^ Gender(S, Male) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  Major(S, Science) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  Gender(S, Female) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/230=78.2609%]
+  频繁2项集:
+  L2={
+    (Major=Arts, Gender=Female): 200,
+    (Major=Science, Gender=Male): 180,
+    (Major=Science, Age=Old): 180,
+    (Gender=Female, Age=Young): 320,
+    (Gender=Male, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Major=Science, Gender=Male, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+  频繁3项集:
+  L3={
+    (Major=Science, Gender=Male, Age=Old): 180,
+  }
+
+(2) Gpa = Exellent
+
+  Major          Gender   Age     Count
+  Arts           Male     Old     50   
+  Appl_science   Male     Young   140  
+
+  频繁1项集:
+  L1={
+    Gender=Male:190,
+  }
+  未找到频繁2项集
+
+因此，所有强关联规则为：
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+
+------------------------------------------------------------
+讨论 Status[S, w]^ Gender[S, w]^ Age[S, w]=>Gpa[S, w] 的情况：
+
+Status          Gender   Age     Gpa        Count
+Graduate        Female   Old     Good       80   
+Graduate        Male     Old     Exellent   50   
+Undergraduate   Female   Young   Good       320  
+Graduate        Male     Young   Exellent   140  
+Graduate        Male     Old     Good       180  
+
+样本总数=770
+最小支持数=154.0
+分别讨论 Gpa 取不同值的情况
+
+(1) Gpa = Good
+
+  Status          Gender   Age     Count
+  Graduate        Female   Old     80   
+  Undergraduate   Female   Young   320  
+  Graduate        Male     Old     180  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:260,
+    Status=Undergraduate:320,
+    Gender=Female:400,
+    Gender=Male:180,
+    Age=Old:260,
+    Age=Young:320,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Undergraduate, Gender=Female): 320,
+    (Status=Graduate, Gender=Male): 180,
+    (Status=Graduate, Age=Old): 260,
+    (Status=Undergraduate, Age=Young): 320,
+    (Gender=Female, Age=Young): 320,
+    (Gender=Male, Age=Old): 180,
+  }
+  计算频繁2项集置信度：
+  Status(S, Undergraduate) ^ Gender(S, Female) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Status(S, Graduate) ^ Gender(S, Male) => Gpa(S, Good) [s=180/770=23.3766%, c=180/370=48.6486%]
+  Status(S, Graduate) ^ Age(S, Old) => Gpa(S, Good) [s=260/770=33.7662%, c=260/310=83.871%]
+  Status(S, Undergraduate) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gender(S, Female) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/230=78.2609%]
+  频繁2项集:
+  L2={
+    (Status=Undergraduate, Gender=Female): 320,
+    (Status=Graduate, Age=Old): 260,
+    (Status=Undergraduate, Age=Young): 320,
+    (Gender=Female, Age=Young): 320,
+    (Gender=Male, Age=Old): 180,
+  }
+  频繁3项集的待选集:
+  C3={
+    (Status=Undergraduate, Gender=Female, Age=Young): 320,
+    (Status=Graduate, Gender=Male, Age=Old): 180,
+  }
+  计算频繁3项集置信度：
+  Status(S, Undergraduate) ^ Gender(S, Female) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/230=78.2609%]
+  频繁3项集:
+  L3={
+    (Status=Undergraduate, Gender=Female, Age=Young): 320,
+    (Status=Graduate, Gender=Male, Age=Old): 180,
+  }
+
+(2) Gpa = Exellent
+
+  Status     Gender   Age     Count
+  Graduate   Male     Old     50   
+  Graduate   Male     Young   140  
+
+  频繁1项集:
+  L1={
+    Status=Graduate:190,
+    Gender=Male:190,
+  }
+  频繁2项集的待选集:
+  C2={
+    (Status=Graduate, Gender=Male): 190,
+  }
+  计算频繁2项集置信度：
+  Status(S, Graduate) ^ Gender(S, Male) => Gpa(S, Exellent) [s=190/770=24.6753%, c=190/370=51.3514%]
+  未找到频繁2项集
+
+因此，所有强关联规则为：
+  Status(S, Undergraduate) ^ Gender(S, Female) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/230=78.2609%]
+
+------------------------------------------------------------
+综合以上所有情况，所有符合要求的强关联规则如下：
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/230=78.2609%]
+
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Major(S, Science) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Gender(S, Female) ^ Gpa(S, Good) ^ Age(S, Young) => Status(S, Undergraduate) [s=320/770=41.5584%, c=320/320=100.0%]
+
+  Gender(S, Male) ^ Gpa(S, Good) ^ Age(S, Old) => Status(S, Graduate) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Major(S, Science) ^ Gpa(S, Good) ^ Age(S, Old) => Gender(S, Male) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Status(S, Undergraduate) ^ Gpa(S, Good) ^ Age(S, Young) => Gender(S, Female) [s=320/770=41.5584%, c=320/320=100.0%]
+
+  Major(S, Science) ^ Status(S, Graduate) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Major(S, Science) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/180=100.0%]
+
+  Status(S, Undergraduate) ^ Gender(S, Female) ^ Age(S, Young) => Gpa(S, Good) [s=320/770=41.5584%, c=320/320=100.0%]
+
+  Status(S, Graduate) ^ Gender(S, Male) ^ Age(S, Old) => Gpa(S, Good) [s=180/770=23.3766%, c=180/230=78.2609%]
+
