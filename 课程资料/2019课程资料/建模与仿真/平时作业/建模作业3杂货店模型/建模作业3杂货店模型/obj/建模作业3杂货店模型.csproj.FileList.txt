@@ -1,0 +1,8 @@
+obj\Debug\ResolveAssemblyReference.cache
+obj\Debug\建模作业3杂货店模型.Form1.resources
+obj\Debug\建模作业3杂货店模型.Properties.Resources.resources
+obj\Debug\建模作业3杂货店模型.csproj.GenerateResource.Cache
+bin\Debug\建模作业3杂货店模型.exe
+bin\Debug\建模作业3杂货店模型.pdb
+obj\Debug\建模作业3杂货店模型.exe
+obj\Debug\建模作业3杂货店模型.pdb

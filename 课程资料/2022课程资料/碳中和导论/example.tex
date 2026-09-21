@@ -1,0 +1,157 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+% !TeX spellcheck = en_US
+
+\documentclass[12pt]{cjc}
+
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{siunitx}
+
+\classsetup{
+  % 配置里面不要出现空行
+  title        = {面向“碳中和”的风电消纳技术介绍},
+  title*       = {Technology Introduction of Carbon Neutrality-Oriented to Wind Power Consumption},
+  authors      = {
+    author1 = {
+      name         = {段钧韬},
+      name*        = {Duan Juntao},
+      affiliations = {aff1},
+      biography    = {学号：M202273143},
+      % 英文作者介绍内容包括：出生年, 学位(或目前学历), 职称, 主要研究领域(与中文作者介绍中的研究方向一致).
+    %   biography*   = {Ph.D., asociate profesor. His/her research interests include ***, ***, and ***.},
+      email        = {duanjuntao1@outlook.com},
+    %   phone-number = {……},  % 第1作者手机号码(投稿时必须提供，以便紧急联系，发表时会删除)
+    },
+  },
+  % 论文定稿后，作者署名、单位无特殊情况不能变更。若变更，须提交签章申请，
+  % 国家名为中国可以不写，省会城市不写省的名称，其他国家必须写国家名。
+  affiliations = {
+    aff1 = {
+      name  = {华中科技大学，人工智能与自动化学院},
+      name* = {School of Artificial Intelligence and Automation, Huazhong University of Science and Technology},
+    },
+  },
+  abstract     = {
+    随着我国“双碳”战略的提出，新能源机组作为在发电侧减少碳排放量的重要方法。随着新能源更多的接入配电网，新能源的消纳问题则日渐突出。本文以风电为例，分析了新能源对减少碳排放、实现碳中和的重要意义，并且介绍了用电侧响应和跨区域消纳这两个当前主要研究的促进风电消纳的方法，分析其当前研究中所存在的问题并点明了这两个领域未来的研究方向。
+  },
+  abstract*    = {With the presentation of China's "dual carbon" strategy, renewable energy units are an important way to reduce carbon emissions on the power generation side. Taking wind power as an example, this paper analyses the importance of renewable energy sources in reducing carbon emissions and achieving carbon neutrality, and introduces two major research approaches to promote the consumption of wind power, namely demand-side response and cross-regional consumption. The shortcomings and future research directions of these two areas are also presented.},
+  % 中文关键字与英文关键字对应且一致，应有5-7个关键词，不要用英文缩写
+  keywords     = {新能源, 风电, 用电侧响应, 跨区域消纳},
+  keywords*    = {Renewable Energy, Wind Power, Demand Response, Cross-regional Consumption},
+  grants       = {},
+  % clc           = {TP393},
+  % doi           = {10.11897/SP.J.1016.2020.00001},  % 投稿时不提供DOI号
+  % received-date = {2019-08-10},  % 收稿日期
+  % revised-date  = {2019-10-19},  % 最终修改稿收到日期，投稿时不填写此项
+  % publish-date  = {2020-03-16},  % 出版日期
+  % page          = 512,
+}
+
+\newcommand\dif{\mathop{}\!\mathrm{d}}
+
+% hyperref 总是在导言区的最后加载
+\usepackage[colorlinks,bookmarksopen,bookmarksnumbered,citecolor=black, linkcolor=black, urlcolor=black]{hyperref}
+
+
+
+\begin{document}
+
+\maketitle
+
+
+\section{绪论}
+
+减少碳排放是现代社会可持续发展的关键。近年来，可再生能源（RE）已被大量部署。从可持续发展与“碳中和与碳达峰”的角度出发，新能源机组是传统火力发电机组的合适替代品。
+
+为了达成“碳中和”的目标，配电网会有大量的分布式光伏发电和风力发电接入。现阶段我国的新能源发电机组装机容量达到了9.8亿千瓦时，占到全部发电装机组总容量的44.8\%。以风电为例，截至2018年，风力发电机组装机容量达到了184万千瓦，占全中国发电机组总装机容量的9.7\%，预计在2050年达到24亿千瓦，占总发电装机容量33.8\%。如图1所示，2011至2020年十年间我国风电生产量上升了563.2\%。但是，收到电力系统运行情况以及电力输送现状的影响，中国的风电浪费问题也不能够被忽略。弃风的发生是由于在风力发电量高的时期，负荷较低时，风力和负荷曲线之间不相关。在风力发电量超过负荷减去必须运行的发电量的情况下，需要削减多余的风能以保持需求和供应之间的平衡。这一挑战可以通过增加系统中的灵活资源来缓解，如储能和需求响应。有可能通过中间电厂的循环来部分处理可再生资源的可变和随机的发电量，但这种策略的缺点是疲劳和增加维修率。2018年，我国的风电浪费量高达277亿千瓦，在新疆维吾尔自治区、甘肃省、内蒙古自治区仍存在较为严重的弃风现象，其弃风率分别为23\%、19\%和10\%。由此可见，为了达成“碳中和”的目标，如何在考虑机组组合方案的发电功率、电力系统的负荷及电力系统输电潮流约束的情况下，进一步减少新能源的浪费量已成为大规模新能源并网中亟待解决的一个关键性的问题。当前，用电侧响应和跨区域消纳被广泛研究作为了高比例新能源电网中平衡负荷、“削峰填谷”的主要方式。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{windpower.png}
+    \caption{2011年至2020年我国风电生产电力量}
+\end{figure}
+
+\section{用电侧响应}
+
+随着高耗能企业信息化、智能化建设的不断深入，其与高比例新能源电网的协同调度成为解决上述的弃风问题的潜在的解决手段。针对这一问题，可以采用用电侧响应的（Demand response，DR）的方法对电网负荷进行有效的调控，通过经济补偿等手段驱动用户调控自身负荷以协助新能源的消纳。
+
+需求响应是指消费者（如商业和工业企业）改变用电情况，以帮助保持电力供需平衡。对于电网来说，供需必须保持非常密切的平衡（理想情况下，正常运行中的不平衡度小于0.2\%）。其目的是保持50Hz的频率。如果不能保持这种平衡，就会导致断电和停电等问题，也会对连接到电网的设备造成损害。当电力需求量大时，电网的压力最大。从本质上讲，高的电力需求需要更多的电力供应，这既给电网带来压力，也导致所有能源用户的价格上涨。与其他行业类似，电价的核心是一个供需方程式。因此，有两种方法可以减少消费者的成本和电网的压力：要么建立更多的电厂来提供更多的电力供应，要么在电力系统出现压力的时候减少对电力的需求。需求响应是减少电网压力和高电价的一种方式。通过缩减或减少某些时间段的电力需求，需求响应计划能够通过减少对高成本发电机的运行需求来降低价格。与其说是供应或发电厂响应较高的需求，不如说是需求响应较高的价格和系统的压力而关闭。从历史上看，需求响应是一种旨在防止停电的应急资源，但它越来越多地被用来纠正电网的短期不平衡，或响应经济信号。例如，当天气条件发生变化时，将需求响应与风能或太阳能发电进行配对，使我们能够拥有一个更清洁、更便宜、更灵活、更有弹性的电网。同样，企业也越来越多地使用需求响应技术来避免在成本最高的时候使用电力。
+
+经典的用电侧响应系统的示意图如图2所示。图中风电场（Wind Farm）与火电站（Thermal Power Station）作为电力系统中的电力供应商发电，火电厂的发电量在约束范围内可控，风电场发电量与现场环境有关。电力供应商通过电网（Power Grid）将电力输送至变电站（Transformer Station），变压后输送至传统负荷（Traditional Load）和工业制造企业（Industrial Manufacturing Enterprise，IME）。系统中的工业制造企业作为系统中的柔性负荷可以根据电力系统的情况调整用电策略，在风力发电丰富的时期提高生产量，在风力发电较少的时期相应关停一些耗电设备，从而实现在用电需求侧对电网的响应。当然，用电侧响应可能会打乱工业制造企业原有的生产节奏，造成企业生产成本的上升或利润的下降，从而造成一定的损失。为此，可以在政府可以按照新能源消纳量对用电侧响应用户进行经济或政策方面的补贴以平衡这一部分的损失。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig1.jpg}
+    \caption{经典的用电侧响应系统}
+\end{figure}
+
+按照经典的响应函数，将电力系统中潜在的DR用户作为一个整体，并且以此为基础，研究DR行为对减少新能源弃用方面的积极作用。现存的一些工作研究了高比例新能源电网中在联合使用储能系统（包括压缩空气储能，蓄电池组和氢储能装置）和DR-system（包括热水器和空调）的情况下的减少新能源浪费的情况。该研究中考虑了DR参与方的反向弹射效应，安排需求响应和控制反向弹射效应的方式，使其反向弹射效应与低负荷时间相一致，以减少削减的风力发电量，并研究了规划能量储存系统和DR用户对减少风能丢弃现象的影响。Kai等人为工业冷冻仓库建立了一个合作的DR计划，以减少工业负荷的成本和能源消耗。Jiang等针对价格敏感的电力用户，构建了基于用电价格的剧名混合能源系统的用电侧响应模型，在促进风电消纳的同时降低居民的用电成本。
+
+在上述研究中，用电侧响应的所需的资源分布较为分散，单位容量较小，相比之下，高耗能企业更能实现在用电侧响应。一些研究中以风电参与电力供应的工业微型电网为研究对象，建立了包含风电参与电力供应的工业微型电网的两侧的自激性调度模型，以降低风电参与电力供应的工业微型电网的运营成本并减少风电的浪费量。也有工作指出以高耗能企业、风电和机组组合为核心的用电侧响应用电优化方法，提出了基于预测误差的两步调度方法，并对生产的过程进行行为及建模以实现针对高耗能企业的用电侧响应的决定过程描述。
+
+综合性的用电侧响应在不同类型的负荷下响应行为大有不同，因此在未来的研究中需要研究如何更为准确地刻画不同种类的负荷的工作特性，包括不同工况下负荷的差异性，以更好地进行用电侧响应调度。
+
+\section{跨区域消纳}
+
+我国可再生能源与负荷分布具有东西地区分布不平均的特点，主要的用电负荷中心处于东部地区，但是主要的风、光、水等资源则分布于西部地区。因此，跨区域的电力协调调度是我国风电消纳的重要方法。
+
+在欧盟，2030年能源和气候政策框架以及欧洲绿色协议中，强调了可再生能源跨境合作的重要性——两个或更多国家共同开发可再生能源项目或支持机制。重新修订的《可再生能源指令》（指令（欧盟）2018/2001）和《能源联盟治理条例》（条例（欧盟）2018/1999）特别提到区域合作是以具有成本效益的方式实现欧盟气候和能源目标的重要工具。可再生能源发电在总发电量中占很大份额。截至2020年，欧洲有528.530吉瓦的可再生能源装机容量。并且很大的一部分参与了电力市场的交易从而进行消纳。由于发电量和电力需求量都在不断增长，以及不断变化的发电行业动态，预计将推动电力市场的需求。此外，对电力部门的投资，包括政府对可再生能源的支出增加，预计将进一步促进市场发展。然而，在全球范围内占发电量主要份额的煤基电厂的逐步淘汰，以及原油价格的波动导致一些上游项目的延迟，预计将阻碍电力市场的增长。
+
+美国拥有世界上最大的风能市场之一。该国的风能发展在很大程度上得到了生产税收抵免的支持，生产者可以根据他们通过风力资源生产的电力数量获得报酬。然而，市场的不确定性和补贴或其他税收优惠的未来可能会阻碍未来几年的市场增长。风力发电是美国最大的可再生能源（不包括水电），占能源消费的2.5\%。美国的风力发电量在2020年达到了超过337兆瓦时的峰值，自21世纪初以来数字一直在稳步增长。继中国之后，美国是新增风力发电装机的领先国家。2020年，该国的风电场车队增加了约16.9千兆瓦。德克萨斯州是美国新装机容量最大的州。
+
+当前，风电跨区域调度相关的研究主要集中在考虑风电的不确定性下的调度模型。一些工作研究了考虑大规模风电整合的多地区发电与储能调度，提出了一种基于罚函数的混合直接搜索方法，并提出了关于经济调度的相关概念，达到了考虑经济效益下的弃风量的最小化。也可以将多个发电场景进行合并减少，构建刻画两个区域的新能源日前预测不确定性的情况集，在概率意义上构建了两个区域机组组合调度计划和电力潮流输送计划，以实现新能源浪费最小。有人提出了一种去中心化的考虑地区性机组备用的跨区域机组经济调度方法，在考虑充分利用风能的情况下尽量减小了发电的成本。
+
+但是，在上述研究中都假设跨区域消纳过程中涉及的电气线路顺畅且连接稳定，这就要求基础设施的完备程度更高。针对这种局限性，高乾恒等研究者提出了一种可在电气连接较弱的各区域间进行跨区域市场交易的市场机制，并以效益最大化为目标建立了在该市场交易机制下的市场出清机制，提升了新能源的消纳能力。通过混合整数二次规划（MIQP），在确定所需储备的地理分配的同时，优化投入发电机组。并且考虑了一个互联的多地区电力系统，在有风力发电机组的情况下进行跨地区交易。风力预测错误导致的风险评估被作为风力发电机组的预期未服务能量（EENS）来实现。在一个现实的测试系统中检验了所提出的方法，并研究了电网整合对降低系统中更多风力发电相关的整体运营成本的各种影响。
+
+现阶段，跨区域的风电消纳量仍然存在着许多问题。首先，电力输送的成本要合理分配，同时考虑地域特点、安全性等必要因素，并且在电力系统中供电方与用电方之间合理地分配输电成本。其次，要减少地方性的保护主义和区域性的壁垒，实现区域间新能源发电交易与新能源发电的就近消纳的协同运行。
+
+\section{总结与展望}
+
+本文首先介绍了新能源的高效率消纳对“碳中和”的重要意义，之后聚焦于风电，介绍了用电侧响应和跨区域消纳两个当前被深入研究的促进风电消纳的方式，展示其当前研究现状及发展所存在的问题。目前，风电的消纳是相关领域的研究热点，并且得到了国家层面的政策支持，相信风电等新能源能够为达成“碳中和”贡献自己的力量。
+
+% \nocite{*}
+
+% \begin{thebibliography}{99}
+%     \bibitem{1} P. Zhao, C. Gu, D. Huo, Y. Shen and I. Hernando-Gil, “Two-Stage Distributionally Robust Optimization for Energy Hub Systems,” IEEE Transactions on Industrial Informatics, vol. 16, no. 5, pp. 3460-3469, May 2020.
+    
+%     \bibitem{2} 中华人民共和国国家能源局. 2018年风电并网运行情况[Online], http://www.nea.gov.cn/2019-01/28/c\_137780779.htm, 2022年6月1日.
+    
+%     \bibitem{3} 中华人民共和国国家发展和改革委员会能源研究所. 中国2050高比例可再生能源发展情景暨路径研究[Online], https://www.efchina.org/Attachments/Report, 2022年6月1日.
+    
+%     \bibitem{4} Partha P, Gehan A J. Optimal power flow solution incorporating stochastic wind and solar power. {\sl Energy Conversion \& Management}, 2017, {\bf 148}: 1194$-$1207.
+    
+%     \bibitem{5} 中华人民共和国国家统计局. 中国统计年鉴. 2021.
+    
+%     \bibitem{6} Yang T, Yi X L, Lu S W, Johansson K H, Chai T Y. Intelligent manufacturing for the process industry driven by industrial artificial intelligence. {\sl Engineering}, 2021, {\bf 7}(9): 1224$-$1230.
+    
+%     \bibitem{7} 祁兵, 曾璐琨, 叶秋子, 孙毅, 李彬, 陈宋宋, 等. 面向新能源消纳的需求侧聚合负荷协同控制. 电网技术, 2019, {\bf 43}(1): 324$-$331.
+    
+%     \bibitem{8} 中国人民共和国工业和信息化部.工业领域电力需求侧管理工作指南[EB/OL].[2019-07-19]. http://www.miit.gov.cn/newweb/n1146285/n1146352/n3054355/n305\\7511/n3057513/c7120367/content.html.
+    
+%     \bibitem{9} Bitaraf H, Rahman S. Reducing curtailed wind energy through energy storage and demand response. {\sl IEEE Transactions on Sustainable Energy}, 2017, {\bf 9}(1): 228$-$236.
+    
+%     \bibitem{10} K. Ma, G. Hu and C. J. Spanos. A Cooperative Demand Response Scheme Using Punishment Mechanism and Application to Industrial Refrigerated Warehouses. {\sl IEEE Transactions on Industrial Informatics}, 2015, {\bf 11}(9): 1520$-$1531.
+    
+%     \bibitem{11} Jiang Y, Xu J, Sun Y, Wei C, Wang J, Ke D, et al. Day-ahead stochastic economic dispatch of wind integrated power system considering demand response of residential hybrid energy system. {\sl Applied Energy}, 2017, {\bf 190}: 1126$-$1137
+    
+%     \bibitem{12} 丁浩, 高峰, 刘坤, 管晓宏, 吴江. 基于鲁棒优化的含风电工业微电网经济调度模型.电力系统自动化, 2015, {\bf 39}(17): 160$-$167.
+    
+%     \bibitem{13} 李远征,倪质先,段钧韬,徐磊,杨涛,曾志刚.面向高比例新能源电网的重大耗能企业需求响应调度.自动化学报,2022.DOI:10.16383/j.aas.c220034.
+    
+%     \bibitem{14} 姚昕,孙永平.“双碳”目标下的跨区域输电：突出问题及完善对策.国家治理,2022(18):34-37.DOI:10.16619/j.cnki.cn10-1264/d.2022.18.005.
+    
+%     \bibitem{15} Chun-Lung Chen, et al. Multi-area economic generation and reserve dispatch considering large-scale integration of wind power. {\sl International Journal of Electrical Power \& Energy Systems}, 2014, {\bf 55}: 171-178.
+    
+%     \bibitem{16} 王会超,秦昊,周昶,栗峰,许晓慧,潘旭.计及新能源预测不确定性的跨区域日前—日内调度模型.电力系统自动化,2019,{\bf 43}(19):60$-$67.
+    
+%     \bibitem{17} Ahmadi-Khatir, Ali et al. Multi-Area Unit Scheduling and Reserve Allocation Under Wind Power Uncertainty. {\sl IEEE Transactions on Power Systems}, 2014, {\bf 29}(4): 1701$-$1710.
+    
+%     \bibitem{18} 高乾恒,范志成. 考虑能源跨区域交易的可再生能源消纳能力评估.浙江省电力学会2021年度优秀论文集,2022:298-305.DOI:10.26914/c.cnkihy.2022.018166.
+    
+%     \bibitem{19} J. B. Mogo, I. Kamwa and J. Cros, Multi-area security-constrained unit commitment and reserve allocation with wind generators, 2016 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE), 2016, pp. 1$-$6.
+
+% \end{thebibliography}
+
+\end{document}

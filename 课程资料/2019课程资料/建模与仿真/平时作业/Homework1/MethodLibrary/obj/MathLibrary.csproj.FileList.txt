@@ -1,0 +1,5 @@
+obj\Debug\ResolveAssemblyReference.cache
+obj\Debug\MethodLibrary.dll
+bin\Debug\MethodLibrary.dll
+bin\Debug\MethodLibrary.pdb
+obj\Debug\MethodLibrary.pdb

@@ -1,0 +1,11 @@
+Chun-Lung Chen, Zih-Yan Chen, Tsung-Ying Lee,
+Multi-area economic generation and reserve dispatch considering large-scale integration of wind power,
+International Journal of Electrical Power & Energy Systems,
+Volume 55,
+2014,
+Pages 171-178,
+ISSN 0142-0615,
+https://doi.org/10.1016/j.ijepes.2013.08.031.
+(https://www.sciencedirect.com/science/article/pii/S0142061513003724)
+Abstract: Wind power penetration in Taiwan power system faces significant barriers due to limited transmission capability. One of the most important future challenges seems to be the management of the integration of fluctuations in the electricity production from wind energy sources. The problem is further complicated by the generation dispatch imposed by the presence of transmission capacity limits. Several new important concepts about economic dispatch (ED) model are investigated in this paper for the large-scale wind capacity integration. A penalty function-hybrid direct search method (PF-HDSM) is also developed for the solution of multi-area wind-thermal coordination dispatch (MWCD) problem. Several important issues of wind capacity integration in the Taiwan power system are discussed by using the developed MWCD software. Numerical experiments are included to illustrate the impacts of transmission capacity limits on wind power penetration level in each area and to assess the impact and economic benefits of the installation of wind farms for the Taiwan power system.
+Keywords: Economic dispatch; Wind power penetration level; Area spinning reserve; Transmission capacity limits; Hybrid direct search method

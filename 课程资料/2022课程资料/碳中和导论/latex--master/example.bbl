@@ -1,0 +1,40 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
+  \urlstyle{same}\fi
+\providecommand{\href}[2]{\url{#2}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+
+\bibitem[化龙十四()]{baidubaikedaodan}
+化龙十四.
+\newblock 百度百科——导弹\allowbreak[EB/OL].
+\newblock \url{https://baike.baidu.com/item/%E5%AF%BC%E5%BC%B9/657512} Accessed
+  October 25, 2021.
+
+\bibitem[现代军事()]{souhushijiedaodanfazhanqushi}
+现代军事.
+\newblock 世界导弹发展脉络与趋势\allowbreak[EB/OL].
+\newblock \url{https://www.sohu.com/a/204081301_610290#} Accessed October 25,
+  2021.
+
+\bibitem[曹建国()]{sinadaodanfazhanjianshi}
+曹建国.
+\newblock 导弹发展简史\allowbreak[EB/OL].
+\newblock \url{http://news.sina.com.cn/c/2003-09-21/11431784800.shtml} Accessed
+  October 25, 2021.
+
+\bibitem[冷热军事史()]{souhudaodan}
+冷热军事史.
+\newblock
+  10枚导弹未必能击落1架敌机，越战美国空军为何打得如此糟糕？\allowbreak[EB/OL].
+\newblock \url{https://www.sohu.com/a/198357041_494909} Accessed October 25,
+  2021.
+
+\bibitem[Editor()]{wiki}
+EDITOR~W.
+\newblock Agm-114 hellfire\allowbreak[EB/OL].
+\newblock \url{https://en.wikipedia.org/wiki/AGM-114_Hellfire} Accessed October
+  26, 2021.
+
+\end{thebibliography}

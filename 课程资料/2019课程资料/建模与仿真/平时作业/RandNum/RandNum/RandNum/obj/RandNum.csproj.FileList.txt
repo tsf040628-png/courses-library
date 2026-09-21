@@ -1,0 +1,2 @@
+obj\Debug\RandNum.exe
+obj\Debug\RandNum.pdb

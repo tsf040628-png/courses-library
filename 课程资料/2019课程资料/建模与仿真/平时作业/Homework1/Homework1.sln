@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathLibrary", "MethodLibrary\MathLibrary.csproj", "{B4A42222-2696-4E2A-836B-1C5228063D51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homework", "Homework\Homework.csproj", "{608D88AF-29AC-4A97-902A-967CE9B6C921}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4A42222-2696-4E2A-836B-1C5228063D51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4A42222-2696-4E2A-836B-1C5228063D51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4A42222-2696-4E2A-836B-1C5228063D51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4A42222-2696-4E2A-836B-1C5228063D51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{608D88AF-29AC-4A97-902A-967CE9B6C921}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{608D88AF-29AC-4A97-902A-967CE9B6C921}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{608D88AF-29AC-4A97-902A-967CE9B6C921}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{608D88AF-29AC-4A97-902A-967CE9B6C921}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "M201972585-田嘉晨-cpp2019作业1", "M201972585-田嘉晨-cpp2019作业1\M201972585-田嘉晨-cpp2019作业1.vcxproj", "{2CB61B09-992B-40F7-87A2-6802C7AC9487}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2CB61B09-992B-40F7-87A2-6802C7AC9487}.Debug|Win32.ActiveCfg = Debug|Win32
+		{2CB61B09-992B-40F7-87A2-6802C7AC9487}.Debug|Win32.Build.0 = Debug|Win32
+		{2CB61B09-992B-40F7-87A2-6802C7AC9487}.Release|Win32.ActiveCfg = Release|Win32
+		{2CB61B09-992B-40F7-87A2-6802C7AC9487}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

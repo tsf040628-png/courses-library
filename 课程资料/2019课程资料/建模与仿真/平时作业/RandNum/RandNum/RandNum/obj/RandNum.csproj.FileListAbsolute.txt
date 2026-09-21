@@ -1,0 +1,5 @@
+C:\Documents and Settings\Administrator\My Documents\Visual Studio 2005\Projects\RandNum\RandNum\obj\Debug\ResolveAssemblyReference.cache
+C:\Documents and Settings\Administrator\My Documents\Visual Studio 2005\Projects\RandNum\RandNum\bin\Debug\RandNum.exe
+C:\Documents and Settings\Administrator\My Documents\Visual Studio 2005\Projects\RandNum\RandNum\bin\Debug\RandNum.pdb
+C:\Documents and Settings\Administrator\My Documents\Visual Studio 2005\Projects\RandNum\RandNum\obj\Debug\RandNum.exe
+C:\Documents and Settings\Administrator\My Documents\Visual Studio 2005\Projects\RandNum\RandNum\obj\Debug\RandNum.pdb

@@ -1,0 +1,10 @@
+bin\Debug\Homework.exe
+bin\Debug\Homework.pdb
+obj\Debug\ResolveAssemblyReference.cache
+obj\Debug\Homework.Properties.Resources.resources
+obj\Debug\Homework.csproj.GenerateResource.Cache
+obj\Debug\Homework.exe
+obj\Debug\Homework.pdb
+bin\Debug\MethodLibrary.dll
+bin\Debug\MethodLibrary.pdb
+obj\Debug\Homework.FormSheXuan.resources

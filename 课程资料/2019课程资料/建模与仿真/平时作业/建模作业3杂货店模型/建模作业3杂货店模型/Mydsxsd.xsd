@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Mydsxsd" targetNamespace="http://tempuri.org/Mydsxsd.xsd" xmlns:mstns="http://tempuri.org/Mydsxsd.xsd" xmlns="http://tempuri.org/Mydsxsd.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Mydsxsd" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="Mydsxsd" msprop:Generator_DataSetName="Mydsxsd">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="MyTable" msprop:Generator_UserTableName="MyTable" msprop:Generator_RowDeletedName="MyTableRowDeleted" msprop:Generator_RowChangedName="MyTableRowChanged" msprop:Generator_RowClassName="MyTableRow" msprop:Generator_RowChangingName="MyTableRowChanging" msprop:Generator_RowEvArgName="MyTableRowChangeEvent" msprop:Generator_RowEvHandlerName="MyTableRowChangeEventHandler" msprop:Generator_TableClassName="MyTableDataTable" msprop:Generator_TableVarName="tableMyTable" msprop:Generator_RowDeletingName="MyTableRowDeleting" msprop:Generator_TablePropName="MyTable">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="事件名称" msprop:Generator_UserColumnName="事件名称" msprop:Generator_ColumnVarNameInTable="column事件名称" msprop:Generator_ColumnPropNameInRow="事件名称" msprop:Generator_ColumnPropNameInTable="事件名称Column" type="xs:string" minOccurs="0" />
+              <xs:element name="顾客编号" msprop:Generator_UserColumnName="顾客编号" msprop:Generator_ColumnVarNameInTable="column顾客编号" msprop:Generator_ColumnPropNameInRow="顾客编号" msprop:Generator_ColumnPropNameInTable="顾客编号Column" type="xs:short" minOccurs="0" />
+              <xs:element name="事件发生时间" msprop:Generator_UserColumnName="事件发生时间" msprop:Generator_ColumnVarNameInTable="column事件发生时间" msprop:Generator_ColumnPropNameInRow="事件发生时间" msprop:Generator_ColumnPropNameInTable="事件发生时间Column" type="xs:string" minOccurs="0" />
+              <xs:element name="服务区人数" msprop:Generator_UserColumnName="服务区人数" msprop:Generator_ColumnVarNameInTable="column服务区人数" msprop:Generator_ColumnPropNameInRow="服务区人数" msprop:Generator_ColumnPropNameInTable="服务区人数Column" type="xs:int" minOccurs="0" />
+              <xs:element name="队列长度" msprop:Generator_UserColumnName="队列长度" msprop:Generator_ColumnVarNameInTable="column队列长度" msprop:Generator_ColumnPropNameInRow="队列长度" msprop:Generator_ColumnPropNameInTable="队列长度Column" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PurchaseTable" msprop:Generator_UserTableName="PurchaseTable" msprop:Generator_RowDeletedName="PurchaseTableRowDeleted" msprop:Generator_RowChangedName="PurchaseTableRowChanged" msprop:Generator_RowClassName="PurchaseTableRow" msprop:Generator_RowChangingName="PurchaseTableRowChanging" msprop:Generator_RowEvArgName="PurchaseTableRowChangeEvent" msprop:Generator_RowEvHandlerName="PurchaseTableRowChangeEventHandler" msprop:Generator_TableClassName="PurchaseTableDataTable" msprop:Generator_TableVarName="tablePurchaseTable" msprop:Generator_RowDeletingName="PurchaseTableRowDeleting" msprop:Generator_TablePropName="PurchaseTable">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="顾客编号" msprop:Generator_UserColumnName="顾客编号" msprop:Generator_ColumnVarNameInTable="column顾客编号" msprop:Generator_ColumnPropNameInRow="顾客编号" msprop:Generator_ColumnPropNameInTable="顾客编号Column" type="xs:string" minOccurs="0" />
+              <xs:element name="进入时间" msprop:Generator_UserColumnName="进入时间" msprop:Generator_ColumnVarNameInTable="column进入时间" msprop:Generator_ColumnPropNameInRow="进入时间" msprop:Generator_ColumnPropNameInTable="进入时间Column" type="xs:string" minOccurs="0" />
+              <xs:element name="购物时间" msprop:Generator_UserColumnName="购物时间" msprop:Generator_ColumnVarNameInTable="column购物时间" msprop:Generator_ColumnPropNameInRow="购物时间" msprop:Generator_ColumnPropNameInTable="购物时间Column" type="xs:string" minOccurs="0" />
+              <xs:element name="排队时间" msprop:Generator_UserColumnName="排队时间" msprop:Generator_ColumnVarNameInTable="column排队时间" msprop:Generator_ColumnPropNameInRow="排队时间" msprop:Generator_ColumnPropNameInTable="排队时间Column" type="xs:string" minOccurs="0" />
+              <xs:element name="离开时间" msprop:Generator_UserColumnName="离开时间" msprop:Generator_ColumnVarNameInTable="column离开时间" msprop:Generator_ColumnPropNameInRow="离开时间" msprop:Generator_ColumnPropNameInTable="离开时间Column" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

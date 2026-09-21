@@ -1,0 +1,519 @@
+function MOGSOOPF()
+%% Main Function
+% Main program to run the NSGA-II MOEA.
+% Read the corresponding documentation to learn more about multiobjective
+% optimization using evolutionary algorithms.
+% initialize_variables has two arguments; First being the population size
+% and the second the problem number. '1' corresponds to MOP1 and '2'
+% corresponds to MOP2.
+
+%% Initialize the variables
+% Declare the variables and initialize their values
+% pop - population
+% gen - generations
+% pro - problem number
+
+%
+%  Copyright (c) 2009, Aravind Seshadri
+%  All rights reserved.
+%
+%  Redistribution and use in source and binary forms, with or without 
+%  modification, are permitted provided that the following conditions are 
+%  met:
+%
+%     * Redistributions of source code must retain the above copyright 
+%       notice, this list of conditions and the following disclaimer.
+%     * Redistributions in binary form must reproduce the above copyright 
+%       notice, this list of conditions and the following disclaimer in 
+%       the documentation and/or other materials provided with the distribution
+%      
+%  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+%  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
+%  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE 
+%  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
+%  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
+%  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF 
+%  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS 
+%  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN 
+%  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) 
+%  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE 
+%  POSSIBILITY OF SUCH DAMAGE.
+clear;
+pop = 20;
+gen = 10;
+pro = 1;
+fname = @shell;
+switch pro
+    case 1
+        % M is the number of objectives.
+        M = 2;
+        % V is the number of decision variables. In this case it is
+        % difficult to visualize the decision variables space while the
+        % objective space is just two dimensional.
+        V = 24-5;
+    case 2
+        M = 3;
+        V = 24-5;
+end
+
+% Initialize the population
+chromosome = initialize_variables(pop,pro);
+[producer1,index1]=min(chromosome(:,V+1));
+bestmember1=chromosome(index1,1:V);
+[producer2,index2]=min(chromosome(:,V+2));
+bestmember2=chromosome(index2,1:V);
+
+
+
+
+
+
+
+
+%% Sort the initialized population
+% Sort the population using non-domination-sort. This returns two columns
+% for each individual which are the rank and the crowding distance
+% corresponding to their position in the front they belong. 
+chromosome = non_domination_sort_mod(chromosome,pro);
+% ¸üÐÂProducer
+PopSize=pop;
+NDim=V;
+initial_angle = pi/4.*ones(NDim-1,PopSize);
+angle = initial_angle;
+leftangle = angle;
+rightangle = angle;
+
+Bound = fname();
+% Defined lower bound and upper bound.
+LowerBound = zeros(NDim,PopSize);
+UpperBound = zeros(NDim,PopSize);
+for i=1:PopSize
+    LowerBound(:,i) = Bound(:,1);
+    UpperBound(:,i) = Bound(:,2);
+end
+
+
+population=chromosome(:,1:V)';  % Initialize GSO population
+
+vmax = ones(NDim,PopSize);
+for i = 1:NDim
+    vmax(i,:) = (UpperBound(i,:)-LowerBound(i,:));
+end
+l_max=norm(vmax(:,1));
+
+
+% l_max1 = norm(vmax(1:5,1));
+% l_max2 = norm(vmax(6:11,1));
+% l_max3 = norm(vmax(12:15,1));
+% l_max4 = norm(vmax(16:24,1));
+% l_max1=repmat(l_max1,5,1);
+% l_max2=repmat(l_max2,6,1);
+% l_max3=repmat(l_max3,4,1);
+% l_max4=repmat(l_max4,9,1);
+% l_max =[l_max1;l_max2;l_max3;l_max4];
+
+distance = l_max.*ones(NDim,1);
+% distance = l_max.*repmat(ones(1,PopSize),NDim,1);
+distance = repmat(distance,1,PopSize);% Constant a
+a = round(((NDim+1)^.5));
+
+max_pursuit_angle = (pi/(a^2));
+max_turning_angle = max_pursuit_angle/2;
+
+% Calculate initial directions from initial angles
+for j = 1:PopSize
+    direction(1,j) = (cos(angle(1,j)));
+    for i=2:NDim-1
+        direction(i,j) = cos(angle(i,j)).*prod(sin(angle(i:NDim-1,j)));
+    end
+    direction(NDim,j) = prod(sin(angle(1:NDim-1,j)));
+end
+for i = 1:PopSize,
+    fvalue(i) =chromosome(i,V+1); 
+    gvalue(i) =chromosome(i,V+2); 
+end
+
+% Prevent memeber from flying outside search space
+% OutFlag = population<=LowerBound | population>=UpperBound;
+% population = population - OutFlag.*distance.*direction;
+
+% Finding best memeber in initial population
+
+[fbestval,index] = min(fvalue);
+[gbestval,index1] = min(gvalue);
+
+% Find the globe best
+bestmember = population(:,index);
+bestmember1 = population(:,index1);
+
+oldangle = angle;
+oldindex = index;
+badcounter = 0;
+
+%% Start the evolution process
+
+% The following are performed in each generation
+% Select the parents
+% Perfrom crossover and Mutation operator
+% Perform Selection
+% 
+for i = 1 :gen
+    % Select the parents
+    % Parents are selected for reproduction to generate offspring. The
+    % original NSGA-II uses a binary tournament selection based on the
+    % crowded-comparision operator. The arguments are 
+    % pool - size of the mating pool. It is common to have this to be half the
+    %        population size.
+    % tour - Tournament size. Original NSGA-II uses a binary tournament
+    %        selection, but to see the effect of tournament size this is kept
+    %        arbitary, to be choosen by the user.
+  for j = 1:PopSize
+     
+%         original_x=rand(1,1);
+%         R1=tan((original_x-1/2)*pi);
+
+%           R1 = randn(1);
+%           while ((R1>3)| (R1<-3)) 
+%          
+%            R1 = randn(1);
+%           end
+
+     
+        
+        if j == index 
+            
+%             ||index1
+%             
+%             % Best member at as producer, it stops and searches.
+            R1 = randn(1);
+            R2 = rand(NDim-1,1);
+            R3 = rand(NDim, 1);
+
+            distance(:,j)=l_max*R1;
+            
+            SamplePosition = [];
+            SampleAngle = [];
+            SampleValue = [];
+            SampleDirection = [];
+          
+            % If the producer cannot find a better area after $a$ iterations,
+            % it will turn its head back to zero degree
+            if badcounter>=a
+                angle(:,j)=oldangle(:,j);
+            end
+
+            % Save current fitness value to SamplePosition
+            SamplePosition = [SamplePosition,population(:,j)];
+            SampleAngle = [SampleAngle,angle(:,j)];
+            SampleValue = [SampleValue,fvalue(j)];
+            SampleDirection = [SampleDirection, direction(:,j)];
+            
+            % Look Straight
+            direction(1,j)=prod(cos(angle(1:NDim-1,j)));
+            for i=2:NDim-1
+                direction(i,j)=sin(angle(i,j)).*prod(cos(angle(i:NDim-1,j)));
+            end
+            direction(NDim,j)=sin(angle(NDim-1,j));
+            StraightPosition=population(:,j)+distance(:,j).*direction(:,j);   
+            Outflag=(StraightPosition>UpperBound(:,j) | StraightPosition<LowerBound(:,j));
+            StraightPosition=StraightPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(StraightPosition>UpperBound(:,j) |StraightPosition<LowerBound(:,j));
+%             while(Outflag~=0)
+%                 m1=rand(1);
+%                 StraightPosition=StraightPosition-m1*Outflag.*distance(:,j).*direction(:,j);
+%                 Outflag=(StraightPosition>UpperBound(:,j) ||StraightPosition<LowerBound(:,j));
+%             end
+
+            rp=[48.8261  21.5126  22.1414  12.2482  12.0529];
+            StraightPosition1 = [rp'; StraightPosition];
+%           Straightfvalue = fname(StraightPosition);
+            Straightfvalue = CalFitnessnew('case30test',StraightPosition1,1);
+            SamplePosition = [SamplePosition,StraightPosition];
+            SampleAngle = [SampleAngle,angle(:,j)];
+            SampleValue = [SampleValue,Straightfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+
+            % Look left
+            leftangle = angle(:,j) + max_pursuit_angle.*R2/2;  %look left
+            direction(1,j)=prod(cos(leftangle(1:NDim-1)));
+            for i=2:NDim-1
+                direction(i,j)=sin(leftangle(i)).*prod(cos(leftangle(i:NDim-1)));
+            end
+            direction(NDim,j)=sin(leftangle(NDim-1));  
+            
+            LeftPosition=population(:,j)+distance(:,j).*direction(:,j); 
+            Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+            LeftPosition=LeftPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+% 
+%             while(Outflag==1)
+%             LeftPosition=LeftPosition-rand(1)*Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+%             end
+            rp=[48.8261  21.5126  22.1414  12.2482  12.0529];
+            LeftPosition1 = [rp'; LeftPosition];
+%           Straightfvalue = fname(StraightPosition);
+            Leftfvalue = CalFitnessnew('case30test',LeftPosition1,1);
+            % Save the value to a vector SamplePosition
+%            Leftfvalue =CalFitnessnew('case30test',LeftPosition,1);
+            SamplePosition = [SamplePosition,LeftPosition];
+            SampleAngle = [SampleAngle,leftangle(:)];
+            SampleValue = [SampleValue,Leftfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+
+            % Look right
+            rightangle = angle(:,j) - max_pursuit_angle.*R2/2; %look right 
+            direction(1,j)=prod(cos(rightangle(1:NDim-1)));
+            for i=2:NDim-1
+                direction(i,j)=sin(rightangle(i)).*prod(cos(rightangle(i:NDim-1)));
+            end
+            direction(NDim,j)=sin(rightangle(NDim-1));   
+            
+            RightPosition=population(:,j)+distance(:,j).*direction(:,j);
+            Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+
+            RightPosition=RightPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+            % Save the value to a vector SamplePosition
+          
+            
+%             while(Outflag==1)
+%             RightPosition=RightPosition-rand(1)*Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+%             end
+            
+            rp=[48.8261  21.5126  22.1414  12.2482  12.0529];
+            RightPosition1 = [rp'; RightPosition];
+%           Straightfvalue = fname(StraightPosition);
+            Rightfvalue = CalFitnessnew('case30test',RightPosition1,1);
+ %           Rightfvalue =CalFitnessnew('case30test',RightPosition,1);
+            SamplePosition = [SamplePosition,RightPosition];
+            SampleAngle = [SampleAngle,rightangle(:)];
+            SampleValue = [SampleValue,Rightfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+            
+            % sample 4 points and fly/stay to/at the best position
+            [fbestdirctionval, best_position_ID] = min(SampleValue);
+            population1 = SamplePosition(:,best_position_ID);
+            population=[population,population1]; 
+
+
+            if best_position_ID ~= 1   % if the producer finds a better place (1 means current position)
+                angle(:,j) = SampleAngle(:,best_position_ID);
+                oldangle(:,j) = angle(:,j);
+                badcounter = 0;
+            else                    % if the producer stays
+                badcounter = badcounter+1;
+                angle(:,j) =  angle(:,j) + max_turning_angle.*R2; % Turn and sample a new direction
+            end
+            
+        else if j == index1 
+            
+%             ||index1
+%             
+%             % Best member at as producer, it stops and searches.
+           R1 = randn(1);
+           R2 = rand(NDim-1,1);
+           R3 = rand(NDim, 1);
+
+            distance(:,j)=l_max*R1;
+            
+            SamplePosition = [];
+            SampleAngle = [];
+            SampleValue = [];
+            SampleDirection = [];
+          
+            % If the producer cannot find a better area after $a$ iterations,
+            % it will turn its head back to zero degree
+            if badcounter>=a
+                angle(:,j)=oldangle(:,j);
+            end
+
+            % Save current fitness value to SamplePosition
+            SamplePosition = [SamplePosition,population(:,j)];
+            SampleAngle = [SampleAngle,angle(:,j)];
+            SampleValue = [SampleValue,fvalue(j)];
+            SampleDirection = [SampleDirection, direction(:,j)];
+            
+            % Look Straight
+            direction(1,j)=prod(cos(angle(1:NDim-1,j)));
+            for i=2:NDim-1
+                direction(i,j)=sin(angle(i,j)).*prod(cos(angle(i:NDim-1,j)));
+            end
+            direction(NDim,j)=sin(angle(NDim-1,j));
+            
+            StraightPosition=population(:,j)+distance(:,j).*direction(:,j);   
+            Outflag=(StraightPosition>UpperBound(:,j) | StraightPosition<LowerBound(:,j));
+            StraightPosition=StraightPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(StraightPosition>UpperBound(:,j) |StraightPosition<LowerBound(:,j));
+%             while(Outflag~=0)
+%                 m1=rand(1);
+%                 StraightPosition=StraightPosition-m1*Outflag.*distance(:,j).*direction(:,j);
+%                 Outflag=(StraightPosition>UpperBound(:,j) ||StraightPosition<LowerBound(:,j));
+%             end
+        
+            
+%             Straightfvalue = fname(StraightPosition);
+            Straightfvalue = CalFitnessnew('case30test',StraightPosition,2);
+            SamplePosition = [SamplePosition,StraightPosition];
+            SampleAngle = [SampleAngle,angle(:,j)];
+            SampleValue = [SampleValue,Straightfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+
+            % Look left
+            leftangle = angle(:,j) + max_pursuit_angle.*R2/2;  %look left
+            direction(1,j)=prod(cos(leftangle(1:NDim-1)));
+            for i=2:NDim-1
+                direction(i,j)=sin(leftangle(i)).*prod(cos(leftangle(i:NDim-1)));
+            end
+            direction(NDim,j)=sin(leftangle(NDim-1));  
+            
+            LeftPosition=population(:,j)+distance(:,j).*direction(:,j); 
+            Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+            LeftPosition=LeftPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+% 
+%             while(Outflag==1)
+%             LeftPosition=LeftPosition-rand(1)*Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(LeftPosition>UpperBound(:,j) | LeftPosition<LowerBound(:,j));
+%             end
+            % Save the value to a vector SamplePosition
+            Leftfvalue =CalFitnessnew('case30test',LeftPosition,2);
+            SamplePosition = [SamplePosition,LeftPosition];
+            SampleAngle = [SampleAngle,leftangle(:)];
+            SampleValue = [SampleValue,Leftfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+
+            % Look right
+            rightangle = angle(:,j) - max_pursuit_angle.*R2/2; %look right 
+            direction(1,j)=prod(cos(rightangle(1:NDim-1)));
+            for i=2:NDim-1
+                direction(i,j)=sin(rightangle(i)).*prod(cos(rightangle(i:NDim-1)));
+            end
+            direction(NDim,j)=sin(rightangle(NDim-1));   
+            
+            RightPosition=population(:,j)+distance(:,j).*direction(:,j);
+            Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+
+            RightPosition=RightPosition-Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+            % Save the value to a vector SamplePosition
+          
+            
+%             while(Outflag==1)
+%             RightPosition=RightPosition-rand(1)*Outflag.*distance(:,j).*direction(:,j);
+%             Outflag=(RightPosition>UpperBound(:,j) | RightPosition<LowerBound(:,j));
+%             end
+            
+            Rightfvalue =CalFitnessnew('case30test',RightPosition,2);
+            SamplePosition = [SamplePosition,RightPosition];
+            SampleAngle = [SampleAngle,rightangle(:)];
+            SampleValue = [SampleValue,Rightfvalue];
+            SampleDirection = [SampleDirection, direction(:,j)];
+            
+            % sample 4 points and fly/stay to/at the best position
+
+            [fbestdirctionval, best_position_ID] = min(SampleValue);
+%             population(:,j) = SamplePosition(:,gest_position_ID);
+            population=[population,SamplePosition(:,best_position_ID)]; 
+
+            if best_position_ID ~= 1   % if the producer finds a better place (1 means current position)
+                angle(:,j) = SampleAngle(:,best_position_ID);
+                oldangle(:,j) = angle(:,j);
+                badcounter = 0;
+            else                    % if the producer stays
+                badcounter = badcounter+1;
+                angle(:,j) =  angle(:,j) + max_turning_angle.*R2; % Turn and sample a new direction
+            end
+            
+        else
+
+            angle(1:NDim-1,j) = angle(1:NDim-1,j) + max_turning_angle.*R2;           
+
+            if rand(1)>.2
+                % Scroungers' behaviour
+             
+ 
+                population1=population(:,j)+rand(1)*(population(:,index)-population(:,j))
+                                  +rand(1)*(population(:,index)-population(:,j));
+                population=[population,population1]; 
+                             
+                
+                
+            else
+                % Rangers' behaviour             
+               distance(:,j)=l_max.*repmat(a*R1,NDim,1);
+                % direction calculation
+                direction(1,j)=(cos(angle(1,j)));
+                for i=2:NDim-1
+                    direction(i,j)=cos(angle(i,j)).*prod(sin(angle(i:NDim-1,j)));
+                end
+                direction(NDim,j)=prod(sin(angle(1:NDim-1,j)));
+                population1= population(:,j) + distance(:,j).*direction(:,j);
+                population=[population,population1]; 
+            end
+            end
+        end
+  end
+
+     OutFlag = (population<=[LowerBound,LowerBound]| population>=[UpperBound,UpperBound]);
+     population = population - OutFlag.*[distance,distance].*[direction,direction];
+     population(population>[UpperBound,UpperBound])=UpperBound(population>[UpperBound,UpperBound]);                % crop to upper range
+     population(population<[LowerBound,LowerBound])=LowerBound(population<[LowerBound,LowerBound]);                 % crop to lower range   
+ 
+
+chromosome=population';
+for i=1:2*pop
+  rp=[48.8261  21.5126  22.1414  12.2482  12.0529];
+  chrom=[rp chromosome(i,:)];
+chromosome(i,25) = CalFitnessnew('case30test',(chromosome(i,:))',1);
+chromosome(i,26) = CalFitnessnew('case30test',(chromosome(i,:))',2);
+end
+
+chromosome =non_domination_sort_mod(chromosome,pro);
+chromosome = replace_chromosome(chromosome,pro,pop);
+population=chromosome(:,1:V)';
+
+for i = 1:PopSize,
+    fvalue(i) =chromosome(i,V+1); 
+    gvalue(i) =chromosome(i,V+2); 
+end
+
+% Prevent memeber from flying outside search space
+% OutFlag = population<=LowerBound | population>=UpperBound;
+% population = population - OutFlag.*distance.*direction;
+
+% Finding best memeber in initial population
+
+[fbestval,index] = min(fvalue);
+[gbestval,index1] = min(gvalue);
+
+
+    if ~mod(i,10)
+        fprintf('%d\n',i);
+    end
+end
+
+% % Result
+% % Save the result in ASCII text format.
+save solution.txt chromosome -ASCII;
+
+% % Visualize
+% The following is used to visualize the result for the given problem.
+switch pro
+    case 1
+        plot(chromosome(:,V + 1),chromosome(:,V + 2),'*');
+        title('MOP1 using NSGA-II');
+        xlabel('f(x_1)');
+        ylabel('f(x_2)');
+
+    case 2
+        plot3(chromosome(:,V + 1),chromosome(:,V + 2),chromosome(:,V + 3),'*');
+        title('MOP2 using NSGA-II');
+        xlabel('f(x_1)');
+        ylabel('f(x_2)');
+        zlabel('f(x_3)');
+
+end   
+hold on;
+
