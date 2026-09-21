@@ -1,0 +1,112 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.0cm,bottom=2.5cm}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+\usepackage[longend,ruled,linesnumbered]{algorithm2e}
+\usepackage{fancyhdr}
+\usepackage{ctex}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{changepage}
+\newcommand\subtitle[1]{{\normalsize #1}}
+\usepackage{datetime} % 用于格式化日期
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\bibliographystyle{plain}
+
+\newenvironment{cabstract}{%
+	\par\noindent\textbf{摘\hspace{1em}要：} % 标题为“摘要”
+	\begin{itshape} % 使用斜体（可根据需要调整格式）
+	}{%
+	\end{itshape}
+	\par\vspace{1em}
+}
+
+\newcommand{\ckeywords}[1]{
+	\par\noindent\textbf{关键词：} #1
+}
+
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% 封面部分
+\begin{titlepage}
+	\centering
+	
+	\includegraphics[width=0.3\textwidth]{xiaohui.png} \par
+	\vspace{0.5cm}
+	\includegraphics[width=0.3\textwidth]{xiaozi.png} 
+	\vspace{0.5cm}
+	
+	{\Huge\bfseries 学术规范与论文写作课程报告 \par}
+	\vspace{1cm}
+
+	{\LARGE\bfseries 选题（x） \par}	% 请输入你的选题编号一~八
+	\vspace{1cm}
+
+    {\LARGE\bfseries 请输入你的题目 \par}	% 请输入你的题目xxxxxxxxxxxxxxx
+	\vspace{5cm}
+	
+	\Large
+	\begin{center}
+		\begin{tabular}{rl}
+			姓名: & 张三 \\
+			学号: & M123456789 \\
+			班级: & 硕2400班 \\
+		\end{tabular}
+	\end{center}
+	\vspace{2cm}
+	\today
+	\vfill
+	
+\end{titlepage}
+
+
+
+\title{ \heiti{请输入你的题目}}   % 请输入你的题目xxxxxxxxxxxxxxx
+\vspace{30pt}
+\date{}
+
+\author{
+姓名：\underline{你的名字}~~~~~~
+班级: \underline{你的班级}~~~~~~
+学号：\underline{你的学号}
+}
+
+\maketitle
+
+
+% 中文摘要
+\begin{adjustwidth}{1cm}{1cm}
+\begin{cabstract}
+在此开始输入你的摘要内容。
+	
+\vspace{8pt}
+\ckeywords{关键词1; 关键词2; 关键词3; 关键词4.}
+\end{cabstract}
+\end{adjustwidth}
+
+\begin{adjustwidth}{1cm}{1cm}
+\section{引言}
+在此开始输入你的引言内容。
+
+\section{正文(根据选题内容自定义章节名)}
+在此开始输入你的正文内容。
+
+参考文献引用案例~\cite{ref1}。
+
+\section{结论}
+在此开始输入你的结论内容。
+
+% 如无参考文献 请注释
+\bibliography{mybibfile}
+
+\end{adjustwidth}
+\end{document}

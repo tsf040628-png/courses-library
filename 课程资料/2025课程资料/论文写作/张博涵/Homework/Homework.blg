@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Homework.aux
+The style file: unsrt.bst
+Database file #1: mybibfile.bib
+Warning--empty journal in ref2
+Warning--empty journal in ref11
+You've used 12 entries,
+            1791 wiz_defined-function locations,
+            521 strings with 5548 characters,
+and the built_in function-call counts, 2475 in all, are:
+= -- 193
+> -- 136
+< -- 0
++ -- 51
+- -- 39
+* -- 170
+:= -- 421
+add.period$ -- 35
+call.type$ -- 12
+change.case$ -- 9
+chr.to.int$ -- 0
+cite$ -- 14
+duplicate$ -- 105
+empty$ -- 244
+format.name$ -- 39
+if$ -- 530
+int.to.chr$ -- 0
+int.to.str$ -- 12
+missing$ -- 14
+newline$ -- 62
+num.names$ -- 12
+pop$ -- 44
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 35
+stack$ -- 0
+substring$ -- 126
+swap$ -- 10
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 2
+while$ -- 21
+width$ -- 14
+write$ -- 124
+(There were 2 warnings)

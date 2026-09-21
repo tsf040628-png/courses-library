@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.0cm,bottom=2.5cm}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+\usepackage[longend,ruled,linesnumbered]{algorithm2e}
+\usepackage{fancyhdr}
+\usepackage{ctex}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{changepage}
+\newcommand\subtitle[1]{{\large #1}}
+\usepackage{datetime} % 用于格式化日期
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\bibliographystyle{unsrt}
+
+\newenvironment{cabstract}{%
+	\par\noindent\normalsize\textbf{摘\hspace{1em}要:} % 标题为“摘要”
+	\begin{itshape} % 使用斜体（可根据需要调整格式）
+	}{%
+	\end{itshape}
+	\par\vspace{1em}
+}
+
+\newenvironment{customabstract}{
+    \begin{adjustwidth}{1cm}{1cm} % 调整左右边距，与中文摘要一致
+    \par\noindent\textbf{Abstract:} % 显示 "Abstract" 标题，后面跟一个冒号
+    \noindent % 取消首行缩进
+}{
+    \end{adjustwidth}
+
+}
+
+\newcommand{\ckeywords}[1]{
+	\par\noindent\textbf{关键词：} #1
+}
+
+
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% 封面部分
+\begin{titlepage}
+	\centering
+	
+	\includegraphics[width=0.3\textwidth]{xiaohui.png} \par
+	\vspace{0.5cm}
+	\includegraphics[width=0.3\textwidth]{xiaozi.png} 
+	\vspace{0.5cm}
+	
+	{\Huge\bfseries 学术规范与论文写作课程报告 \par}
+	\vspace{1cm}
+
+	{\LARGE\bfseries 选题（三） \par}	% 请输入你的选题编号一~七
+	\vspace{1cm}
+
+    {\LARGE\bfseries 人工智能技术在工科科研中的优势与风险 \par}	% 请输入你的题目xxxxxxxxxxxxxxx
+	\vspace{5cm}
+	
+	\Large
+	\begin{center}
+		\begin{tabular}{rl}
+			姓名: & 万子锐 \\
+			学号: & M202573906 \\
+			班级: & 硕2510班 \\
+		\end{tabular}
+	\end{center}
+	\vspace{2cm}
+	\today
+	\vfill
+\end{titlepage}
+
+
+
+\title{ \heiti{人工智能技术在工科科研中的优势与风险}}   % 请输入你的题目xxxxxxxxxxxxxxx
+\vspace{30pt}
+\date{}
+
+\author{
+姓名：\underline{万子锐}~~~~~~
+班级: \underline{硕2510班}~~~~~~
+学号：\underline{M202573906}
+}
+
+\maketitle
+
+
+% 中文摘要
+\begin{adjustwidth}{1cm}{1cm}
+\setlength{\parskip}{0pt}
+\begin{cabstract}
+\hspace{-6mm}
+近几年，人工智能技术在学术研究中的渗透速度明显加快。以深度学习与大模型为代表的工具，正在逐步改变研究生的科研日常。一方面，AI 可以在文献检索、代码编写、数据整理、实验对比和论文写作等环节提升效率，降低从零开始的成本；另一方面，AI也有可能引发一系列全新的风险，涉及结果可靠性降低、数据与知识产权出现泄露、学术规范界限模糊等情况。本文将结合研究生常见的建模、实验流程，从效率提升梳理 AI 的主要优势，同时分析其潜在风险。总体而言，AI 更适合作为研究的加速工具，而不是替代研究者本身。它能够显著压缩机械性劳动，但在问题定义、创新构建、实验设计等关键环节，研究者仍需要保持主导地位，才能在提高产出效率的同时守住科研质量与学术规范的底线。
+	
+\vspace{8pt}
+\ckeywords{人工智能；科研效率；研究边界；科研可信度；学术规范}
+\end{cabstract}
+\end{adjustwidth}
+
+
+% 英文摘要
+\begin{customabstract}
+\hspace{-6mm}	
+	In recent years, the penetration of artificial intelligence technology into academic research has accelerated significantly. Tools represented by deep learning and large models are gradually changing the daily research life of graduate students. On the one hand, AI can improve efficiency in literature retrieval, code writing, data organization, experimental comparison, and paper writing, reducing the cost of starting from scratch; on the other hand, AI may also trigger a series of new risks, involving reduced reliability of results, leakage of data and intellectual property, and blurring of academic norms. This article will combine common modeling and experimental processes of graduate students to summarize the main advantages of AI from the perspective of efficiency improvement, while analyzing its potential risks. Overall, AI is more suitable as a tool to accelerate research rather than to replace the researcher itself. It can significantly compress mechanical labor, but in key aspects such as problem definition, innovation construction, and experimental design, researchers still need to maintain a leading role in order to improve productivity while safeguarding research quality and academic standards.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:}Artificial Intelligence, Research Efficiency, Research Boundaries, Research Credibility, Academic Norms
+\end{customabstract}
+
+\begin{adjustwidth}{1cm}{1cm}
+\section{引言}
+在工科研究生所接受的科研训练里，常见的任务一般会贯穿从阅读文献、搭建模型、开展实验直至撰写论文这样一个完整的流程，过去效率方面的瓶颈大多时候集中于两类工作之中：其一为重复性比较强、耗费时间但技术门槛不算高的环节，像文献初步筛选、数据整理、绘图排版、基线复现以及对比实验汇总等，其二是需要跨领域知识、然而在短时间内很难系统补充完善的环节，比如把控制理论、优化方法与深度学习框架进行有效的整合，又或者是将一个工程问题构建成逻辑清晰、表达规范的学术叙述。
+\par
+近年来，国家层面对人工智能的发展与治理提出了较为明确的导向，从推动新一代人工智能发展到强调安全可控、责任共担等治理原则，为高校科研活动与产业落地提供了宏观背景\cite{ref1}。与此同时，生成式AI的使用也逐步纳入更清晰的规范框架，已有研究在梳理中国生成式AI治理时指出安全评估、内容治理与责任要求\cite{ref2}。这意味着科研人员在使用AI工具时，除了关注效率提升，也需要更加重视合规边界、过程留痕与结果可追溯性\cite{ref3}。
+\par
+与此同时，AI也在改变科研工作的风险结构。模型可能生成看似合理但难以核验的细节，研究者若缺少复核与溯源意识，容易在不自觉中接受错误解释；并且自动化程度越高，一次偏差扩散到整条研究流程的速度也越快。国内外关于AI治理的研究普遍强调，风险管理应覆盖全生命周期，并与组织制度和流程控制相结合\cite{ref4}。在国际层面，风险管理框架通常强调从可信特性出发系统识别与应对风险，这类思路对科研场景同样具有借鉴意义\cite{ref5}。本文将结合工科研究生熟悉的建模、仿真与实验流程，在不追求过度专业化表述的前提下，讨论AI带来的优势与风险，并提出更贴近学生与课题组日常的使用策略\cite{ref6}。机器学习的基本概念与方法（如泛化、过拟合、评估与误差来源）仍是理解这些问题的基础\cite{ref7}。
+
+
+\section{科研效率提升的优势}
+\subsection{文献检索与阅读}
+文献阅读对于工科研究生而言，是极为耗时却又不能省略的环节，AI工具在这方面的作用提升主要体现在两个层面：其一，可迅速构建学习路径，举例来说，当开展风电功率预测、故障诊断或者优化调度方向的课题研究时，研究者一般要先明确经典的研究路径是怎样的、近三年的研究热点有哪些、评价指标该如何选取。AI可帮助生成一个初步的框架，此框架按照方法类别进行归纳，包括传统模型、深度学习、迁移学习、多任务等，并且会给出关键词组合以便用于数据库检索，其二可提高精读效率，众多论文的难点并非在于“每一句话都看不懂”，而是在于“抓不住核心贡献以及可复现的细节”，AI可以将论文结构进行拆解，涉及问题设置、数据来源、实验设置、对比基线、消融实验、失败案例等，使研究者可更快地找到需要精读的部分。
+\par
+文献阅读的真正价值并非仅仅是获取一段摘要或结论概括，而是要构建一条可追溯的证据链，其中包括论文的核心假设是什么，实验设置是否公平，结论在何种条件下成立，以及能否迁移到自身的研究场景，AI确实可提高第一遍阅读的速度，可快速把握主题、方法框架以及可能的关键词，然而关键结论是否可靠，依旧需要回到原文的图表、实验细节以及实现过程进行核对。对于工科研究生而言，一个更为实用的判断标准是能否将论文方法应用到自己的实验中，做出可运行的baseline，并尽可能与论文中的数据处理、评价指标以及实验设置保持一致，倘若无法做到这一点，那么即便AI给出的总结再完整，也很可能只是停留在表面理解，产生一种已经掌握的错觉。在文献环节中，AI更适宜承担导航的角色，用以帮助定位重点、提示疑点以及规划阅读路径，而不适宜充当最终裁判来取代研究者进行可靠性判断。
+
+\subsection{编程与仿真建模}
+大量工科研究离不开仿真与代码实现。从控制系统的搭建，到电力系统潮流计算，再到深度学习训练脚本，研究生经常要在想做什么与怎么把它写出来之间消耗大量时间。近年来，深度学习的基础架构（如Transformer）推动了大模型能力的增长，也间接提升了代码生成与推理辅助的效果\cite{ref8}。以通用大模型为例，其技术报告通常会强调模型在多类任务上的能力提升与应用潜力，这也解释了它为什么能在写代码、改表达、生成实验步骤等方面提供帮助\cite{ref9}。在更具体的工程场景中，AI对效率的贡献主要体现在三类任务上。
+\par
+首先来看第一类，是关于代码的搭建工作，就好比研究生若要实现一个时间序列预测模型，一般得先去编写数据读取与预处理、滑动窗口构造、归一化、训练循环、早停机制以及指标计算等一系列重复的模块，而AI可先给出结构清晰且可运行的草稿，让研究者可更快地从搭建框架的阶段进入到针对细节部分的修改与验证环节。再说说第二类，是调试与报错定位方面，实际上很多报错本身并非十分复杂，然而当研究生对底层库的调用规范不够熟悉的时候，常见的问题就容易卡在维度不匹配、数据类型不一致、GPU与CPU张量混用等这些细节之处，在这类低层次错误上，AI往往可发挥类似助教的功效，帮助快速定位可能存在的原因并且给出修正的思路。最后讲讲第三类，是仿真参数扫描与对比实验组织，控制系统仿真大多时候需要批量扫描参数、输出曲线并进行对比，深度学习实验则需要统一随机种子、规范记录超参数、导出日志并生成图表，AI可协助生成批处理脚本以及结果汇总代码，以此降低人工整理过程中出现的疏漏与错误。
+\par
+然而效率得到提升并不意味着质量就会自然而然地提升，在工科研究里，较为常见的情形是代码可运行，可是实验却不可信，其根源大多时候在于数据泄漏、评价指标实现有误、训练测试划分不够严格、基线复现未达要求等诸多问题，AI生成的代码更像是快速完成的草稿，可缩短实现的时间，不过研究者依旧需要对关键假设、数据处理流程以及评价逻辑逐一进行核对，如此才能保证实验结论可靠。
+\subsection{生成式模型与数字化科研流程}
+生成式AI的问世，使得诸多以往依靠人工来完成的流程，变得日益易于实现自动化，就好比在仿真建模里，学生可先运用自然语言去描述系统结构、变量含义以及参数设置，接着让AI生成一个初步版本的模型框架或者伪代码，随后由自身逐段进行检查，补充细节并替换不合理之处。对于控制、信号处理或者电力系统方向的工科研究生而言，这样的做法可较大降低起步的难度，使得从需求到实现的路径更为简短，也就是能更快地将对问题的理解转变为一个可以运行、可迭代的起始点。
+\par
+更进一步，生成式模型在一定程度上也减轻了科研写作中的机械性负担，比如它可协助把实验设置撰写得更加完整，将消融实验结果整理成段落，补齐图注与表注并使其风格保持一致。对于学生而言，这类辅助可节省大量用于撰写格式、补充细节的时间，可把更多精力投入到逻辑组织、关键假设的阐释以及结果的解释与讨论方面，然而也应当注意到，表达变得更加容易并不等同于结论更加可靠，恰恰相反，当文字可快速生成时，研究者更需要提防内容看似像论文，但却缺乏证据支撑的情形，防止用流畅的表述去掩盖实验设计、数据来源或者推理链条中的漏洞。
+
+\section{潜在风险分析}
+\subsection{可靠性与幻觉问题}
+
+在科研场景里，AI最常见的风险并不是完全不能用，而是结果看起来很正确，但细节存在偏差。尤其是在生成文本、总结论文或解释结果时，大模型可能出现幻觉现象，也就是输出很流畅，却在事实上出错或缺少足够证据支撑。相关综述工作已经对大模型幻觉的类型、成因与缓解方向做了系统讨论，并指出这类问题在开放式生成任务中更为突出\cite{ref10}。对工科研究生而言，幻觉风险通常集中在三类场景：一是做文献梳理时编造并不存在的结论或引用；二是生成代码时函数、参数或 API，导致代码难以复现或存在错误；三是在结果分析时给出听起来合理、但未经验证的机理解释，容易把猜测包装成结论。
+\par
+在工程研究领域当中，这类可靠性方面的问题大多时候会引发链式放大的效果，比如说，有学生利用AI去生成数据清洗脚本，然而该脚本却把某一列的单位或者量纲处理错误了，可是后续的训练、绘图以及写作都是依据这份错误数据来开展的，最终所得到的结果依旧有可能呈现出自洽的状态，甚至各项指标看起来也还不错。在这个时候，真正存在的问题并非是模型能不可收敛，而是研究结论丧失了可信度，更为棘手的是，AI大多时候会使错误更早地进入到研究流程里面，并且在自动化处理的过程中不断地被传递，变得更加隐蔽，同时在最终阶段也更难以被发现。
+
+
+\subsection{可复现性与研究偏差放大}
+科研质量不仅取决于是否“做出了结果”，也取决于结果是否可靠、是否可复现。经典研究指出，发表结论的真实性会受到统计功效、偏差与研究者自由度等因素影响，在某些条件下“多数结论可能为假”的风险不可忽视\cite{ref11}。在实验设计上，若研究者在数据处理、变量选择、停止规则与统计检验上存在未披露的灵活性，就可能显著抬高假阳性率\cite{ref12}。此外，即使研究者只做了一次分析，只要存在大量可选路径（例如不同预处理方式、不同筛选阈值、不同评价指标组合），也可能形成所谓“岔路花园”现象，使结果在无意中被选择性呈现\cite{ref13}。
+\par
+AI工具的加入或许会使上述问题更易出现，缘由并不繁杂：一旦生成代码以及生成文字的速度都变快，研究者便更易于进行大量尝试，并且会在不经意间挑选最为美观的结果，AI还会倾向于给出“常见做法”，这有可能致使学生忽视对实验公平性的自我检查，比如在对比实验里，baseline是否调整到合理水准、是否运用相同数据划分、是否采用相同早停策略，倘若这些细节未严格对齐，结果极易失真。对于工科研究生来说，最实际的风险是“运行速度快但记录不完整”：最终撰写论文时仅剩下最好的一张表，却无法回应导师或审稿人有关设置细节的询问。
+
+
+\subsection{规范边界、数据安全与算力成本}
+除技术风险外，AI还会带来学术规范与合规边界方面的问题。在科研写作与投稿过程中，许多学术组织都强调作者对论文内容负最终责任，并要求对AI工具的使用进行透明披露。COPE 明确指出，AI工具不能承担作者责任，因此不应被列为作者，同时作者需要对使用情况保持透明\cite{ref14}。ICMJE 更新的推荐规范也强调，作者必须对稿件内容负责，并在使用AI辅助时遵循相应的披露与责任原则\cite{ref15}。对学生来说，这意味着即使AI参与了润色或生成初稿，你仍需要逐句核验，关键论断也要能够追溯到可靠的证据与来源。
+\par
+更直接的风险来自数据安全与隐私泄露。已有研究表明，大模型可能被攻击者通过特定查询方式提取训练数据片段，甚至恢复出训练集中出现过的敏感信息\cite{ref16}；成员推断攻击等工作也进一步说明，模型可能泄露某条记录是否参与训练，从而带来隐私风险\cite{ref17}。放在工科科研场景中，这意味着将未公开的数据、企业合作数据或尚未发表的核心结果直接输入第三方在线模型，可能带来不可逆的泄露后果。此外，AI的算力需求与能耗成本也不应被忽视。相关研究对深度学习模型训练的计算开销与环境成本进行了量化，提醒研究者关注资源消耗与可持续性\cite{ref18}。对学生而言，算力成本不仅体现在电费或时间上，更是一种机会成本：在训练预算有限的情况下，把资源投入到更有信息量的对比实验与消融实验中，往往比单纯堆更大模型更有效。
+
+
+\section{结论}
+本文以工科研究生的科研实践为出发点，探讨了AI在提高科研效率以及拓展研究边界方面所有的优势，同时剖析了其在科研可信度、可复现性、学术规范、数据安全以及算力成本等方面存在的潜在风险，实际上，AI在科研工作流里最直接的价值，便是可更迅速地完成大量重复性任务：文献初筛所需时间更短，代码脚手架搭建更为容易，数据处理与绘图更加自动化，对比实验汇总也更具效率。这对于研究生而言非常关键，因为他们的时间大多时候被课程、实验以及论文节点分割得极为零碎，而AI可较大降低启动成本，使人可更快地进入真正需要深入思考的建模、实验以及分析环节。
+\par
+然而，效率并不等同于质量，AI可能会出现幻觉、细节错误或者不严谨的对比，使得结果看似更符合论文要求，但却更难以保证其可靠性，试验与写作速度的加快，也可能会在研究者毫无察觉的情况下扩大其自由度，增加选择性报告的空间，削弱结论的可信度。规范边界正逐渐清晰，作者的责任仍需由自身承担，AI的使用方式应当保持透明，当涉及未公开数据、企业合作数据或者尚未发表的关键结果时，更要避免直接输入第三方在线模型，以防带来不必要的数据泄露风险，更为恰当的做法是将AI视为科研加速器而非替代者：让它负责整理与草拟工作，由研究者完成核验与决策，运用可复现实验进行约束以及版本化记录来降低出现偏差的概率，在写作过程中如实披露工具的使用情况，在数据与代码方面明确划分可输入与不可输入的边界。如此一来，方能将效率优势转化为实际产出，而不是将研究引向更为隐蔽、更难纠错改正的风险境地。
+
+
+
+
+
+% 如无参考文献 请注释
+\bibliography{mybibfile}
+
+\end{adjustwidth}
+\end{document}
