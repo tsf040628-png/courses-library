@@ -1,3 +1,4 @@
+# 大型课程资源的版本跟踪规则。
 课程资料/2019课程资料/信息系统工程/PowerDesigner安装包/PowerDesigner15_Evaluation.exe filter=lfs diff=lfs merge=lfs -text
 课程资料/2019课程资料/面向对象程序设计/作业/M201972584-曾景-cpp2019作业1/M201972584-曾景-cpp2019作业1.sdf filter=lfs diff=lfs merge=lfs -text
 课程资料/2019课程资料/面向对象程序设计/作业/M201972584-曾景-cpp2019作业1/ipch/m201972584-曾景-cpp2019作业1-490c5529/m201972584-曾景-cpp2019作业1-4b5eee4c.ipch filter=lfs diff=lfs merge=lfs -text
